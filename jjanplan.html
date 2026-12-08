@@ -416,30 +416,18 @@ main > section:not(.hero) > .wrap{max-width:1600px}
 .plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
 .plan-panel{border-radius:20px;box-shadow:0 12px 30px #102c2309}
 .plan-panel{background:#fff;border:1px solid #102c2314}
-.plan-goal{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding-top:clamp(148px,14vw,180px)}
-.plan-goal img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:var(--goal-image-position,50% 78%)}
-.plan-goal img[alt="내 집 마련"]{--goal-image-position:50% 79%}
-.plan-goal img[alt="여행"]{--goal-image-position:51% 87%}
-.plan-goal img[alt="목돈 마련"]{--goal-image-position:50% 89%}
-.plan-goal img[alt="자기계발"]{--goal-image-position:49% 92%}
-.plan-goal img[alt="비상금 마련"]{--goal-image-position:64% 92%}
-.plan-goal .plan-goal-body{position:relative;background:rgba(255,255,255,.4);backdrop-filter:blur(5px)}
-.plan-goal-body::before{content:"";position:absolute;inset:auto 0 100%;height:22px;background:linear-gradient(to bottom,transparent,rgba(255,255,255,.15));pointer-events:none}
-.plan-goal .plan-money{background:rgba(255,255,255,.55)}
-.plan-goal-body,.plan-controls{padding:clamp(16px,1.6vw,20px)}
-.plan-goal-body p{font-size:.8rem;font-weight:750;color:#496256}
-.plan-goal-body h3{font-size:clamp(1.35rem,2.4vw,1.85rem);margin:4px 0 12px}
-.plan label{font-weight:750;display:block}
-.plan input{min-width:0;max-width:100%;font:inherit;color:inherit}
+.plan-controls{padding:clamp(16px,1.6vw,20px)}
+:is(.plan,.hero-plan-card) label{font-weight:750;display:block}
+:is(.plan,.hero-plan-card) input{min-width:0;max-width:100%;font:inherit;color:inherit}
 .plan-money{display:flex;align-items:center;gap:10px;padding:7px 12px;margin-top:7px;border:1px solid var(--plan-sage);border-radius:12px}
 .plan-money input{width:100%;border:0;background:transparent;font-weight:750;font-size:1.25rem}
-.plan :is(input,summary):focus-visible{outline:2px solid #256044;outline-offset:3px}
+:is(.plan,.hero-plan-card) :is(input,summary):focus-visible{outline:2px solid #256044;outline-offset:3px}
 .plan-error{min-height:1.5em;display:block;color:#9a3024;font-size:.8rem}
-.plan input[type=range]{--range-color:#256044;display:block;width:100%;margin:5px 0 3px;appearance:none;height:28px;background:transparent;cursor:pointer}
-.plan input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:999px;background:linear-gradient(to right,var(--range-color) 0 var(--fill,0%),#dce5db var(--fill,0%) 100%)}
-.plan input[type=range]::-moz-range-track{height:8px;border-radius:999px;background:linear-gradient(to right,var(--range-color) 0 var(--fill,0%),#dce5db var(--fill,0%) 100%)}
-.plan input[type=range]::-webkit-slider-thumb{appearance:none;width:23px;height:23px;margin-top:-7.5px;border:2px solid #fff;border-radius:50%;background:var(--range-color);box-shadow:0 0 0 1px var(--range-color)}
-.plan input[type=range]::-moz-range-thumb{width:20px;height:20px;border:2px solid #fff;border-radius:50%;background:var(--range-color);box-shadow:0 0 0 1px var(--range-color)}
+:is(.plan,.hero-plan-card) input[type=range]{--range-color:#256044;display:block;width:100%;margin:5px 0 3px;appearance:none;height:28px;background:transparent;cursor:pointer}
+:is(.plan,.hero-plan-card) input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:999px;background:linear-gradient(to right,var(--range-color) 0 var(--fill,0%),#dce5db var(--fill,0%) 100%)}
+:is(.plan,.hero-plan-card) input[type=range]::-moz-range-track{height:8px;border-radius:999px;background:linear-gradient(to right,var(--range-color) 0 var(--fill,0%),#dce5db var(--fill,0%) 100%)}
+:is(.plan,.hero-plan-card) input[type=range]::-webkit-slider-thumb{appearance:none;width:23px;height:23px;margin-top:-7.5px;border:2px solid #fff;border-radius:50%;background:var(--range-color);box-shadow:0 0 0 1px var(--range-color)}
+:is(.plan,.hero-plan-card) input[type=range]::-moz-range-thumb{width:20px;height:20px;border:2px solid #fff;border-radius:50%;background:var(--range-color);box-shadow:0 0 0 1px var(--range-color)}
 .plan-extents,.plan-breakdown{display:flex;justify-content:space-between;gap:12px}
 .plan-extents{margin-bottom:12px;color:#496256;font-size:.8rem}
 .plan-breakdown{margin-top:6px}
@@ -482,7 +470,6 @@ main > section.plan > .wrap{max-width:1400px}
 .plan-grid{grid-template-columns:minmax(0,30fr) minmax(0,35fr) minmax(0,35fr);gap:clamp(24px,2vw,32px)}
 .plan-column{display:grid;grid-template-rows:auto 1fr;align-items:stretch;min-width:0}
 .plan-column-label{margin-bottom:10px;color:#687E68;font-size:.75rem;font-weight:800;letter-spacing:.14em}
-.plan-column .plan-goal{min-height:360px}
 .plan-column .plan-controls{padding:clamp(24px,2vw,28px)}
 .plan-column .plan-results{max-width:none;margin:0;padding:0;min-width:0}
 .plan-column .plan-result-head{margin-bottom:18px}
@@ -622,11 +609,9 @@ main > section.plan > .wrap{max-width:1400px}
   .section h2, .closing h2, .plan .plan-intro h2 { font-size: clamp(1.375rem, 6vw, 1.75rem); }
   .plan-intro { margin-bottom: 24px; }
   .plan-grid { gap: 24px; }
-  .plan-column .plan-goal { min-height: 0; padding-top: 132px; }
-  .plan-column .plan-controls, .plan-goal-body { padding: 16px; }
   .plan-money, .plan-rates input { min-height: 44px; }
   .plan .plan-rates input { font-size: 1rem; }
-  .plan input[type="range"] { height: 44px; }
+  :is(.plan,.hero-plan-card) input[type="range"] { height: 44px; }
   .plan-assumptions summary { min-height: 44px; padding-block: 11px; }
   .plan-breakdown div { min-width: 0; overflow-wrap: anywhere; }
   .plan-column .plan-result-head output {
@@ -853,7 +838,7 @@ main > section.plan > .wrap{max-width:1400px}
 
 /* Desktop character gallery */
 .hero-desktop-frame { display: contents; }
-.hero-desktop-label, .hero-goal-popup:not([open]) { display: none; }
+.hero-desktop-label { display: none; }
 
 @media (min-width: 831px) {
   .hero-carousel {
@@ -874,7 +859,7 @@ main > section.plan > .wrap{max-width:1400px}
     pointer-events: none;
     transition: transform .35s ease;
   }
-  .hero:not(:has(.hero-goal-popup[open])) .hero-desktop-frame:has(> .hero-photo:is(:hover, :focus-visible)) {
+  .hero:not(.has-plan-controls) .hero-desktop-frame:has(> .hero-photo:is(:hover, :focus-visible)) {
     z-index: 4;
     transform: translateY(-8px);
   }
@@ -935,93 +920,6 @@ main > section.plan > .wrap{max-width:1400px}
     pointer-events: none;
   }
   .hero-desktop-frame .hero-photo-caption { display: none; }
-  .hero-goal-popup {
-    position: fixed;
-    inset: var(--popup-center, 50%) auto auto 50%;
-    width: min(360px, calc(100vw - 32px));
-    max-width: none;
-    max-height: none;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    overflow: visible;
-    background: transparent;
-    transform: translate(-50%, -50%);
-  }
-  .hero-goal-popup::backdrop {
-    background: rgb(24 32 27 / 13%);
-    animation: hero-popup-backdrop 425ms ease both;
-  }
-  .hero-goal-popup.is-closing::backdrop { animation: hero-popup-backdrop-out 425ms ease both; }
-  .hero-popup-surface {
-    position: relative;
-    isolation: isolate;
-    border-radius: 24px;
-    background: #FFFCF6;
-    box-shadow: 0 22px 65px rgb(48 45 35 / 19%);
-  }
-  .hero-popup-action {
-    display: block;
-    width: 100%;
-    padding: 0;
-    overflow: hidden;
-    border: 0;
-    border-radius: inherit;
-    background: transparent;
-    color: #256044;
-    font: inherit;
-    text-align: left;
-    cursor: pointer;
-  }
-  .hero-popup-art {
-    display: block;
-    width: 100%;
-    height: min(320px, 52dvh, calc(100dvh - 134px));
-    object-fit: contain;
-    background: #EDE8DE;
-  }
-  .hero-popup-copy {
-    display: grid;
-    align-content: center;
-    gap: 3px;
-    min-height: 88px;
-    padding: 14px 68px 14px 20px;
-    line-height: 1.4;
-  }
-  .hero-popup-copy strong { font-size: 1.1875rem; }
-  .hero-popup-copy small { color: #496256; font-size: .875rem; }
-  .hero-popup-arrow, .hero-popup-close {
-    display: grid;
-    place-items: center;
-    position: absolute;
-    border: 0;
-    border-radius: 50%;
-  }
-  .hero-popup-arrow {
-    right: 18px;
-    bottom: 20px;
-    width: 42px;
-    height: 42px;
-    background: #183D2D;
-    color: #FFFCF6;
-    font-size: 1.15rem;
-  }
-  .hero-popup-close {
-    top: 12px;
-    right: 12px;
-    width: 38px;
-    height: 38px;
-    padding: 0;
-    background: #FFFCF6;
-    color: #183D2D;
-    font: inherit;
-    font-size: 1.375rem;
-    cursor: pointer;
-  }
-  .hero-popup-action:focus-visible, .hero-popup-close:focus-visible {
-    outline: 2px solid #256044;
-    outline-offset: -3px;
-  }
 }
 
 @media (min-width: 831px) and (prefers-reduced-motion: no-preference) {
@@ -1039,26 +937,15 @@ main > section.plan > .wrap{max-width:1400px}
   to { opacity: 1; translate: 0 0; }
 }
 
-@keyframes hero-popup-backdrop {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes hero-popup-backdrop-out {
-  from { opacity: 1; }
-  to { opacity: 0; }
-}
-
 @media (min-width: 831px) and (prefers-reduced-motion: reduce) {
   .hero-desktop-frame { transition: none; }
-  .hero-goal-popup::backdrop, .hero-goal-popup.is-closing::backdrop { animation: none; }
 }
-
 
 .hero-pointer { display: none; }
 
-@media (min-width: 831px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .hero-photo.has-arrow-pointer, .hero-photo.has-arrow-pointer * { cursor: none; }
+@media (any-hover: hover) and (any-pointer: fine) {
+  .hero.has-arrow-pointer, .hero.has-arrow-pointer * { cursor: none; }
+  .hero-pointer.uses-native-cursor .hero-pointer-arrow { visibility: hidden; }
   .hero-pointer.is-visible {
     display: block;
     position: fixed;
@@ -1070,7 +957,6 @@ main > section.plan > .wrap{max-width:1400px}
     font-weight: 500;
     line-height: 1.4;
   }
-  body:has(.hero-goal-popup[open]) .hero-pointer.is-visible { display: none; }
   .hero-pointer-arrow {
     display: block;
     width: 38px;
@@ -1090,6 +976,10 @@ main > section.plan > .wrap{max-width:1400px}
   .hero-pointer.is-near-bottom .hero-pointer-hint { bottom: calc(100% + 14px); top: auto; }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .hero-pointer .hero-pointer-arrow, .hero-pointer .hero-pointer-hint { animation: none; }
+}
+
 @keyframes hero-pointer-grow {
   from { scale: .68; }
   to { scale: 1; }
@@ -1101,37 +991,59 @@ main > section.plan > .wrap{max-width:1400px}
 
 
 /* Financial simulator */
-.plan{background:#F5F3ED;--plan-green:#256044;--plan-invest:#B7CCAB}
-.plan .plan-grid{grid-template-columns:minmax(0,30fr) minmax(0,35fr) minmax(0,35fr);gap:clamp(16px,2vw,28px)}
+.plan,.hero-plan-card{--plan-green:#256044;--plan-invest:#B7CCAB}
+.plan{background:#F5F3ED}
+.hero-plan-card{width:min(100%, 410px);margin:24px auto 0;text-align:left;color:#102C23;--plan-sage:#939D80}
+.hero-plan-card[hidden],.plan-column--future[hidden]{display:none}
+.hero-plan-card .plan-controls{display:flex;flex-direction:column;min-width:0;padding:clamp(18px,2vw,28px);border:0;border-radius:24px;background:#FFFEFA;box-shadow:none}
+.hero-plan-card .plan-money input:focus-visible{outline:none}
+.hero-plan-card button{cursor:pointer;font-family:inherit;font-weight:750}
+.hero-plan-card button:focus-visible{outline:2px solid var(--plan-green);outline-offset:3px}
+.hero-plan-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.hero-plan-header h3{margin:0;font-size:1.125rem}
+.hero-plan-target{margin-bottom:14px}
+.plan-controls .hero-plan-target .plan-money{padding:10px 12px}
+.plan-controls .hero-plan-target .plan-money input{font-size:clamp(1.15rem,2.15vw,1.65rem);letter-spacing:normal;font-weight:750}
+@media(max-width:620px){
+  .hero-plan-card .plan-controls{padding:16px}
+  .plan-controls .hero-plan-target .plan-money input{font-size:clamp(24px,5.5vw,26px)}
+}
+.hero-plan-close{flex:none;width:32px;height:32px;border:0;border-radius:50%;background:#EDF2E8;color:var(--plan-green);font:inherit;font-size:1.15rem}
+.hero-plan-submit{min-height:44px;margin-top:16px;border:0;border-radius:12px;background:#256044;color:#fff;font:inherit;font-weight:750}
+.plan .plan-column--future{grid-column:auto;max-width:none;scroll-margin-top:90px}
+@media (min-width:831px){
+  .hero.has-plan-controls .hero-carousel{width:min(95vw,1500px);height:auto;min-height:calc(var(--panel-width) * .9 + 58px);align-items:start;grid-auto-flow:column;gap:clamp(8px,1.2vw,20px)}
+  .hero-carousel>.hero-plan-card{min-width:0;width:clamp(310px,29vw,410px);margin:0;z-index:5;touch-action:auto}
+  .hero.has-plan-controls .hero-carousel:has(>.hero-plan-card:nth-child(2)){grid-template-columns:minmax(0,1fr) auto repeat(4,minmax(0,1fr))}
+  .hero.has-plan-controls .hero-carousel:has(>.hero-plan-card:nth-child(3)){grid-template-columns:repeat(2,minmax(0,1fr)) auto repeat(3,minmax(0,1fr))}
+  .hero.has-plan-controls .hero-carousel:has(>.hero-plan-card:nth-child(4)){grid-template-columns:repeat(3,minmax(0,1fr)) auto repeat(2,minmax(0,1fr))}
+  .hero.has-plan-controls .hero-carousel:has(>.hero-plan-card:nth-child(5)){grid-template-columns:repeat(4,minmax(0,1fr)) auto minmax(0,1fr)}
+  .hero.has-plan-controls .hero-carousel:has(>.hero-plan-card:nth-child(6)){grid-template-columns:repeat(5,minmax(0,1fr)) auto}
+  .hero.has-plan-controls .hero-desktop-frame{height:clamp(110px,17vw,260px)}
+}
+.plan .plan-grid{grid-template-columns:minmax(0,1fr);max-width:780px;margin-inline:auto}
 .plan-column-label{color:var(--plan-green)}
 .plan .plan-panel,.plan .plan-results{border:0;border-radius:24px;box-shadow:none}
 .plan .plan-panel{background:#FFFEFA}
-.plan .plan-goal{min-height:485px;padding-top:220px}
-.plan-goal img{height:calc(100% - 105px);transform:scale(1.12);transform-origin:50% 75%}
-.plan-goal .plan-goal-body{background:#FFFEFA;backdrop-filter:none;padding:0 clamp(18px,2vw,28px) 24px}
-.plan-goal-body::before{height:100px;background:linear-gradient(transparent,#FFFEFA);z-index:-1}
-.plan-goal .plan-money{background:#F1F4EC;border:0;padding:10px 12px;color:var(--plan-green)}
-.plan-goal .plan-money input{font-size:clamp(1.15rem,2.15vw,1.65rem);font-variant-numeric:tabular-nums}
 .plan-money:focus-within{outline:2px solid var(--plan-green);outline-offset:2px}
 .plan .plan-money input:focus-visible{outline:none}
 .plan button{cursor:pointer;font:inherit;font-weight:750}
 .plan button:focus-visible{outline:2px solid var(--plan-green);outline-offset:3px}
-.plan-change{position:absolute;z-index:1;inset:14px 14px auto auto;border:0;border-radius:999px;padding:9px 13px;background:#FFFEFA;color:var(--plan-green)}
 .plan .plan-controls,.plan .plan-results{padding:clamp(18px,2vw,28px);display:flex;flex-direction:column;min-width:0}
 .plan-controls .plan-money{border:0;background:#F1F4EC;color:var(--plan-green);padding:6px 12px}
 .plan-controls .plan-money input{font-size:clamp(2rem,3.4vw,3rem);font-weight:800;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
 .plan-error:empty{min-height:0}
 .plan-presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:12px 0 10px}
-.plan .plan-presets button{border:0;border-radius:9px;background:#EDF2E8;color:var(--plan-green);font-size:.77rem;padding:9px 2px;white-space:nowrap}
-.plan .plan-presets button[aria-pressed=true],.plan .plan-presets button:hover{background:var(--plan-green);color:white}
-.plan .plan-extents{margin-bottom:24px}
+.plan-controls .plan-presets button{border:0;border-radius:9px;background:#EDF2E8;color:var(--plan-green);font-size:.77rem;padding:9px 2px;white-space:nowrap}
+.plan-controls .plan-presets button[aria-pressed=true],.plan-controls .plan-presets button:hover{background:var(--plan-green);color:white}
+.plan-controls .plan-extents{margin-bottom:24px}
 .plan-breakdown{margin-top:12px}
 .plan-breakdown small::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--plan-green);margin-inline-end:5px}
 .plan-breakdown div:last-child small::before{background:var(--plan-invest)}
-.plan #plan-split::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--plan-green) 0 var(--fill),var(--plan-invest) var(--fill) 100%)}
-.plan #plan-split::-moz-range-track{background:linear-gradient(to right,var(--plan-green) 0 var(--fill),var(--plan-invest) var(--fill) 100%)}
+.plan-controls #plan-split::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--plan-green) 0 var(--fill),var(--plan-invest) var(--fill) 100%)}
+.plan-controls #plan-split::-moz-range-track{background:linear-gradient(to right,var(--plan-green) 0 var(--fill),var(--plan-invest) var(--fill) 100%)}
 .plan-assumptions{margin-top:auto;padding-top:14px}
-.plan #plan-split{margin-bottom:18px}
+.plan-controls #plan-split{margin-bottom:18px}
 .plan .plan-results{background:#E8EFE4;--result-muted:#496256;--principal-color:#256044;--return-color:#B7CCAB}
 .plan .plan-result-head{display:grid;justify-items:center;gap:5px;text-align:center;margin:0 0 clamp(17px,1.8vw,23px)}
 .plan-results .plan-result-summary{margin:0;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
@@ -1149,131 +1061,9 @@ main > section.plan > .wrap{max-width:1400px}
 .plan .plan-result-head output{display:block;min-height:1.25em;font-size:clamp(2.25rem,4.4vw,4rem);line-height:1.16;letter-spacing:-.06em;color:var(--plan-green);padding-block:3px}
 .plan .plan-result-head output[data-unreached=true]{font-size:clamp(1.65rem,3vw,2.5rem)}
 .plan .plan-asset-bar{height:9px;margin:9px 0}
-.plan .plan-goal-picker{position:fixed;inset:0;margin:auto;width:min(400px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;padding:22px;border:0;border-radius:22px;background:#FFFEFA;color:var(--plan-green)}
-.plan-goal-picker::backdrop{background:#15382B66}
-.plan-goal-picker header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-.plan-goal-picker h4{margin:0;font-size:1.2rem}
-.plan-goal-picker button{border:0;border-radius:10px;padding:9px 12px;background:#E8EFE4;color:var(--plan-green)}
-.plan-goal-options{display:grid;gap:7px}
-.plan-goal-options button{text-align:left}
-.plan-goal-options button[aria-pressed=true]{background:var(--plan-green);color:white}
 @media(max-width:920px){
-  .plan .plan-grid{grid-template-columns:minmax(0,1fr);max-width:620px;margin-inline:auto}
-  .plan .plan-goal{min-height:375px}
-  .plan-goal img{height:calc(100% - 90px)}
+  .plan .plan-grid{max-width:620px}
   .plan .plan-result-head output{font-size:clamp(2.6rem,9vw,4rem)}
-}
-
-.plan .plan-goal {
-  display:grid;
-  grid-template-rows:auto auto minmax(0,1fr) auto;
-  align-content:stretch;
-  justify-content:stretch;
-  align-items:stretch;
-  gap:8px;
-  padding:28px;
-}
-.plan-goal-top {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-}
-.plan-goal-top p {
-  margin:0;
-  color:#496256;
-  font-size:.78rem;
-  font-weight:750;
-}
-.plan-goal .plan-change {
-  position:static;
-  padding:5px 0 5px 5px;
-  background:transparent;
-  white-space:nowrap;
-  font-size:.78rem;
-}
-.plan-goal .plan-change:hover {text-decoration:underline;text-underline-offset:3px}
-.plan-goal #plan-goal-title {
-  margin:0;
-  font-size:clamp(1.3rem,2.1vw,1.85rem);
-  line-height:1.24;
-  letter-spacing:-.045em;
-}
-.plan-goal-art {
-  position:relative;
-  min-height:0;
-  container-type:size;
-}
-.plan-goal .plan-goal-art img {
-  position:absolute;
-  inset:50% auto auto 50%;
-  width:min(82cqw,98cqh);
-  height:auto;
-  aspect-ratio:1;
-  object-fit:contain;
-  object-position:center;
-  transform:translate(-50%,-50%);
-  mask-image:linear-gradient(to right,transparent,#000 6% 94%,transparent),linear-gradient(to bottom,transparent,#000 6% 94%,transparent);
-  mask-composite:intersect;
-}
-.plan-goal .plan-goal-body {padding:0;background:transparent;backdrop-filter:none}
-.plan-goal .plan-goal-body::before {content:none}
-
-.plan-goal-copy, .plan-goal-art picture { display:contents; }
-.plan-goal-description { display:none; }
-
-@media (max-width:620px) {
-  .plan .plan-goal {
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    grid-template-rows:auto minmax(clamp(100px,27vw,130px),1fr) auto;
-    gap:8px 6px;
-    margin-inline:4px;
-    padding:clamp(20px,4.8vw,24px);
-    min-height:clamp(260px,63vw,290px);
-  }
-  .plan-goal-top, .plan-goal .plan-goal-body { grid-column:1/-1; }
-  .plan-goal-copy {
-    display:grid;
-    align-content:center;
-    gap:7px;
-    min-width:0;
-    word-break:keep-all;
-    overflow-wrap:anywhere;
-  }
-  .plan-goal #plan-goal-title {
-    color:var(--plan-green);
-    font-size:clamp(1.16rem,4.6vw,1.5rem);
-    line-height:1.2;
-  }
-  .plan-goal-description {
-    display:block;
-    margin:0;
-    color:#496256;
-    font-size:.8125rem;
-    line-height:1.42;
-  }
-  /* Align each PNG by its visible width, center and bottom. */
-  .plan-goal-art {
-    --art-ground:clamp(8px,3.7vw,18px);
-  }
-  .plan-goal-art[data-goal="home"] { --art-scale:117.087%; --art-scale-factor:1.17087; --art-center:51.077%; --art-foot:89.474%; }
-  .plan-goal-art[data-goal="travel"] { --art-scale:109.875%; --art-scale-factor:1.09875; --art-center:49.601%; --art-foot:88.676%; }
-  .plan-goal-art[data-goal="savings"] { --art-scale:111.682%; --art-scale-factor:1.11682; --art-center:50.518%; --art-foot:92.504%; }
-  .plan-goal-art[data-goal="learning"] { --art-scale:109.520%; --art-scale-factor:1.09520; --art-center:49.880%; --art-foot:90.750%; }
-  .plan-goal-art[data-goal="freedom"] { --art-scale:116.869%; --art-scale-factor:1.16869; --art-center:50.837%; --art-foot:88.995%; }
-  .plan-goal-top, .plan-goal .plan-goal-body { position:relative; z-index:1; }
-  .plan-goal .plan-goal-art img {
-    inset:calc(100% + var(--art-ground)) auto auto 50%;
-    width:min(var(--art-scale, 100%), calc(195px * var(--art-scale-factor, 1)));
-    max-width:none;
-    height:auto;
-    aspect-ratio:1;
-    object-fit:contain;
-    object-position:center;
-    transform:translate(calc(0% - var(--art-center, 50%)), calc(0% - var(--art-foot, 100%)));
-    mask-image:none;
-  }
-  .plan-goal .plan-money input { font-size:clamp(24px,5.5vw,26px); }
 }
 
 .growth.growth-experience {
@@ -1460,19 +1250,45 @@ main > section.plan > .wrap{max-width:1400px}
       <button type="button" data-mobile-slide="4" aria-label="비상금"></button>
       <span role="status" aria-atomic="true"></span>
     </div>
-    <dialog class="hero-goal-popup" id="hero-goal-popup" aria-labelledby="hero-popup-title">
-      <div class="hero-popup-surface">
-        <button type="button" class="hero-popup-action" aria-describedby="hero-popup-description">
-          <img class="hero-popup-art" alt="">
-          <span class="hero-popup-copy">
-            <strong id="hero-popup-title"></strong>
-            <small id="hero-popup-description"></small>
-          </span>
-          <span class="hero-popup-arrow" aria-hidden="true">↗</span>
-        </button>
-        <button type="button" class="hero-popup-close" aria-label="팝업 닫기">×</button>
+    <div id="hero-plan-home">
+      <div id="hero-plan-card" class="hero-plan-card" hidden>
+        <form class="plan-panel plan-controls" aria-labelledby="hero-plan-title">
+          <div class="hero-plan-header">
+            <h3 id="hero-plan-title" tabindex="-1"></h3>
+            <button type="button" class="hero-plan-close" aria-label="조회 카드 닫기">×</button>
+          </div>
+          <div class="hero-plan-target">
+            <label for="plan-target">목표 금액</label>
+            <div class="plan-money"><input id="plan-target" type="text" inputmode="numeric" value="10,000,000" aria-describedby="plan-target-error"><span>원</span></div>
+            <small id="plan-target-error" class="plan-error"></small>
+          </div>
+          <label for="plan-monthly-slider">매달 얼마를 모을까요?</label>
+          <div class="plan-money"><input id="plan-monthly" type="text" inputmode="numeric" value="500,000" aria-label="월 납입 금액 직접 입력" aria-describedby="plan-monthly-error"><span>원</span></div>
+          <small id="plan-monthly-error" class="plan-error"></small>
+          <div class="plan-presets" role="group" aria-label="월 납입 금액 빠른 선택">
+            <button type="button" data-monthly="200000" aria-pressed="false">20만 원</button>
+            <button type="button" data-monthly="300000" aria-pressed="false">30만 원</button>
+            <button type="button" data-monthly="500000" aria-pressed="false">50만 원</button>
+            <button type="button" data-monthly="1000000" aria-pressed="false">100만 원</button>
+          </div>
+          <input id="plan-monthly-slider" type="range" min="100000" max="1500000" step="50000" value="500000">
+          <div class="plan-extents"><span>10만 원</span><span>150만 원</span></div>
+          <label for="plan-split">나에게 맞는 저축과 투자 비율을 찾아보세요.</label>
+          <div class="plan-breakdown"><div><small>저축 <span id="plan-saving-pct"></span></small><strong id="plan-saving-amount"></strong></div><div><small>투자 <span id="plan-invest-pct"></span></small><strong id="plan-invest-amount"></strong></div></div>
+          <input id="plan-split" type="range" min="0" max="100" step="5" value="70">
+          <details class="plan-assumptions">
+            <summary>수익률 가정 바꾸기</summary>
+            <div class="plan-rates">
+              <label>저축 연이율 (%)<input id="plan-saving-rate" type="number" min="0" max="100" step="any" value="3"></label>
+              <label>투자 연수익률 (%)<input id="plan-invest-rate" type="number" min="-100" max="100" step="any" value="6"></label>
+              <label>손실 시나리오 연수익률 (%)<input id="plan-loss-rate" type="number" min="-100" max="0" step="any" value="-10"></label>
+            </div>
+            <small id="plan-rate-error" class="plan-error"></small>
+          </details>
+            <button type="submit" class="hero-plan-submit">조회하기</button>
+        </form>
       </div>
-    </dialog>
+    </div>
     <script>
       document.addEventListener("DOMContentLoaded", () => {
         
@@ -1515,47 +1331,42 @@ main > section.plan > .wrap{max-width:1400px}
         const titleLines = [...scrambleTitle.querySelectorAll('[data-scramble-target]')];
         const pointer = document.querySelector('.hero-pointer');
         const pointerHint = pointer.querySelector('.hero-pointer-hint');
-        const customPointer = matchMedia('(min-width: 831px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-        const artAspect = {home: 1004 / 1027, travel: 953 / 1024, savings: 1039 / 981, learning: 967 / 1117, freedom: 966 / 1032};
-        let pointerGoal = null;
+        const customPointer = matchMedia('(any-hover: hover) and (any-pointer: fine)');
+        let mousePosition = null;
 
-        function hidePointer() {
-          if (!pointerGoal) return;
-          pointerGoal.classList.remove('has-arrow-pointer');
-          pointerGoal = null;
-          pointer.classList.remove('is-visible', 'is-near-right', 'is-near-bottom');
-        }
+        function updatePointer() {
+          const target = mousePosition && document.elementFromPoint(mousePosition.x, mousePosition.y);
+          const visible = customPointer.matches && target && hero.contains(target);
+          const usesNativeCursor = visible && Boolean(target.closest('.hero-plan-card'));
+          hero.classList.toggle('has-arrow-pointer', Boolean(visible && !usesNativeCursor));
+          pointer.classList.toggle('is-visible', Boolean(visible));
+          pointer.classList.toggle('uses-native-cursor', Boolean(usesNativeCursor));
+          if (!visible) return;
 
-        hero.addEventListener('pointermove', event => {
-          const card = event.target.closest('.hero-desktop-frame > .hero-photo');
-          if (!customPointer.matches || event.pointerType !== 'mouse' || !card || hero.querySelector('.hero-goal-popup[open]')) {
-            hidePointer();
-            return;
-          }
-
-          const {clientX: x, clientY: y} = event;
-          const bounds = card.getBoundingClientRect();
-          const artTop = bounds.bottom - bounds.width * artAspect[card.dataset.goal];
-          if (!event.target.closest('.hero-desktop-label') && (y < artTop || y > bounds.bottom)) {
-            hidePointer();
-            return;
-          }
-
-          if (pointerGoal !== card) {
-            pointerGoal?.classList.remove('has-arrow-pointer');
-            pointerGoal = card;
-            pointerGoal.classList.add('has-arrow-pointer');
-            pointer.classList.add('is-visible');
-          }
+          const {x, y} = mousePosition;
           pointer.style.transform = `translate3d(${x}px, ${y}px, 0)`;
           pointer.classList.toggle('is-near-right', x + 49 + pointerHint.offsetWidth + 8 > document.documentElement.clientWidth);
           pointer.classList.toggle('is-near-bottom', y + 31 + pointerHint.offsetHeight + 8 > window.innerHeight);
+        }
+
+        function clearPointer() {
+          mousePosition = null;
+          updatePointer();
+        }
+
+        document.addEventListener('pointermove', event => {
+          if (event.pointerType !== 'mouse') {
+            clearPointer();
+            return;
+          }
+          mousePosition = {x: event.clientX, y: event.clientY};
+          updatePointer();
         }, {passive: true});
-        hero.addEventListener('pointerleave', hidePointer);
-        window.addEventListener('blur', hidePointer);
-        window.addEventListener('scroll', hidePointer, {passive: true});
-        document.addEventListener('keydown', hidePointer);
-        customPointer.addEventListener('change', hidePointer);
+        document.documentElement.addEventListener('pointerleave', clearPointer);
+        window.addEventListener('blur', clearPointer);
+        window.addEventListener('scroll', updatePointer, {passive: true});
+        window.addEventListener('resize', updatePointer);
+        customPointer.addEventListener('change', updatePointer);
 
         let activeScramble;
         const scrambleAlphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!?#%&*+=-';
@@ -1646,106 +1457,82 @@ main > section.plan > .wrap{max-width:1400px}
         const mobileControls = document.querySelector('.hero-mobile-controls');
         const mobileStatus = mobileControls.querySelector('[role=status]');
         const desktopLayout = matchMedia('(min-width: 831px)');
-        const popup = hero.querySelector('.hero-goal-popup');
-        const popupSurface = popup.querySelector('.hero-popup-surface');
-        const popupArt = popup.querySelector('.hero-popup-art');
-        const popupAction = popup.querySelector('.hero-popup-action');
-        const popupTitle = popup.querySelector('#hero-popup-title');
-        const popupDescription = popup.querySelector('#hero-popup-description');
+        const panel = hero.querySelector('#hero-plan-card');
+        const panelHome = hero.querySelector('#hero-plan-home');
+        const panelTitle = panel.querySelector('#hero-plan-title');
         let openCard = null;
-        let popupMotion = null;
 
-        function positionPopup() {
-          const bounds = hero.getBoundingClientRect();
-          const visibleTop = Math.max(0, bounds.top);
-          const visibleBottom = Math.min(window.innerHeight, bounds.bottom);
-          const margin = popup.offsetHeight / 2 + 12;
-          const center = Math.max(margin, Math.min(window.innerHeight - margin, (visibleTop + visibleBottom) / 2));
-          popup.style.setProperty('--popup-center', center + 'px');
+        function placePlanCard() {
+          if (desktopLayout.matches && openCard) {
+            openCard.parentElement.after(panel);
+          } else {
+            panelHome.append(panel);
+          }
         }
 
-        function showGoalPopup(card) {
-          if (popup.open) return;
-          openCard = card;
-          const photo = card.querySelector('img');
-          const origin = photo.getBoundingClientRect();
-          popupArt.src = photo.currentSrc || photo.srcset.split(' ')[0];
-          popupTitle.textContent = card.querySelector('strong').textContent;
-          popupDescription.textContent = (card.querySelector('.mobile-goal-description') || card.querySelector('small')).textContent;
-          popupAction.setAttribute('aria-label', popupTitle.textContent + ' 목표 설정');
-          card.setAttribute('aria-expanded', 'true');
-          hidePointer();
-          popup.showModal();
-          positionPopup();
-          popupAction.focus({preventScroll: true});
-          if (reducedScramble.matches) return;
-          const target = popupArt.getBoundingClientRect();
-          const surface = popupSurface.getBoundingClientRect();
-          const scale = Math.min(.86, origin.width / target.width, origin.height / target.height);
-          const x = origin.left + origin.width / 2 - (surface.left + surface.width / 2 + (target.left + target.width / 2 - surface.left - surface.width / 2) * scale);
-          const y = origin.top + origin.height / 2 - (surface.top + surface.height / 2 + (target.top + target.height / 2 - surface.top - surface.height / 2) * scale);
-          popupMotion = popupSurface.animate([
-            { transform: `translate(${x}px, ${y}px) scale(${scale})`, opacity: .18 },
-            { transform: 'none', opacity: 1 }
-          ], { duration: 425, easing: 'cubic-bezier(.22,.68,.24,1)', fill: 'both' });
+        function changePlanLayout(change) {
+          const frames = slides.map(card => card.parentElement);
+          const before = desktopLayout.matches && !reducedScramble.matches
+            ? frames.map(frame => frame.getBoundingClientRect().left)
+            : null;
+          change();
+          if (!before) return;
+          frames.forEach((frame, index) => {
+            const shift = before[index] - frame.getBoundingClientRect().left;
+            frame.animate([{translate: shift + 'px'}, {translate: '0px'}], {
+              duration: 350, easing: 'cubic-bezier(.22,.72,.25,1)'
+            });
+          });
         }
 
-        function closeGoalPopup(animate = true) {
-          if (!popup.open) return;
-          const card = openCard;
-          function finish() {
-            popupMotion?.cancel();
-            popupMotion = null;
-            popup.close();
-            popup.classList.remove('is-closing');
+        function closePlanCard(restoreFocus = false) {
+          if (!openCard) return;
+          const previous = openCard;
+          changePlanLayout(() => {
             openCard = null;
-            card.setAttribute('aria-expanded', 'false');
-            if (desktopLayout.matches) card.focus({preventScroll: true});
+            previous.setAttribute('aria-expanded', 'false');
+            panel.hidden = true;
+            hero.classList.remove('has-plan-controls');
+            placePlanCard();
+          });
+          updatePointer();
+          if (restoreFocus) previous.focus({preventScroll: true});
+        }
+
+        function openPlanCard(card) {
+          if (openCard === card) {
+            closePlanCard(true);
+            return;
           }
-          if (!animate || !popupMotion || reducedScramble.matches) {
-            finish();
-          } else if (!popup.classList.contains('is-closing')) {
-            popup.classList.add('is-closing');
-            popupMotion.onfinish = finish;
-            popupMotion.reverse();
+          changePlanLayout(() => {
+            openCard?.setAttribute('aria-expanded', 'false');
+            openCard = card;
+            card.setAttribute('aria-expanded', 'true');
+            panelTitle.textContent = card.dataset.planName || card.querySelector('strong').textContent;
+            hero.classList.add('has-plan-controls');
+            panel.hidden = false;
+            placePlanCard();
+          });
+          rememberGoal(card);
+          updatePointer();
+          panelTitle.focus({preventScroll: true});
+          if (!desktopLayout.matches) {
+            panel.scrollIntoView({block: 'nearest', behavior: reducedScramble.matches ? 'instant' : 'smooth'});
           }
         }
 
-        popup.querySelector('.hero-popup-close').addEventListener('click', () => closeGoalPopup());
-        popup.addEventListener('cancel', event => {
-          event.preventDefault();
-          closeGoalPopup();
-        });
-        popup.addEventListener('click', event => {
-          if (event.target === popup) closeGoalPopup();
-        });
-        popupAction.addEventListener('click', () => {
-          if (!openCard || popup.classList.contains('is-closing')) return;
-          const card = openCard;
-          closeGoalPopup(false);
-          goToGoal(card);
-        });
-        window.addEventListener('resize', () => { if (popup.open) positionPopup(); });
-
-        function syncDesktopCards() {
-          closeGoalPopup(false);
-          hoveredCard = null;
-          focusedCard = null;
-          updatePreview();
-          for (const card of slides) {
-            if (desktopLayout.matches) {
-              card.removeAttribute('aria-pressed');
-              card.setAttribute('aria-expanded', 'false');
-              card.setAttribute('aria-haspopup', 'dialog');
-              card.setAttribute('aria-controls', popup.id);
-              card.setAttribute('aria-label', card.querySelector('strong').textContent);
-            } else {
-              for (const attribute of ['aria-expanded', 'aria-haspopup', 'aria-controls', 'aria-label']) card.removeAttribute(attribute);
-              card.setAttribute('aria-pressed', String(overview.dataset.selectedGoal === card.dataset.goal));
-            }
-          }
+        for (const card of slides) {
+          card.removeAttribute('aria-pressed');
+          card.setAttribute('aria-expanded', 'false');
+          card.setAttribute('aria-controls', panel.id);
+          card.setAttribute('aria-label', card.querySelector('strong').textContent);
         }
-        desktopLayout.addEventListener('change', syncDesktopCards);
+
+        panel.querySelector('.hero-plan-close').addEventListener('click', () => closePlanCard(true));
+        hero.addEventListener('keydown', event => {
+          if (event.key === 'Escape' && openCard) closePlanCard(true);
+        });
+        desktopLayout.addEventListener('change', placePlanCard);
         let active = 2;
         let swipeStart = null;
 
@@ -1765,6 +1552,7 @@ main > section.plan > .wrap{max-width:1400px}
         function showMobileSlide(index) {
           const focused = carousel.contains(document.activeElement);
           mobileIndex = Math.max(0, Math.min(slides.length - 1, index));
+          if (mobileLayout.matches && openCard !== slides[mobileIndex]) closePlanCard();
           carousel.style.setProperty('--mobile-offset', -100 * mobileIndex + '%');
           slides.forEach((slide, at) => {
             slide.parentElement.inert = mobileLayout.matches && at !== mobileIndex;
@@ -1789,6 +1577,7 @@ main > section.plan > .wrap{max-width:1400px}
         });
 
         carousel.addEventListener('pointerdown', event => {
+          if (panel.contains(event.target)) return;
           if (!mobileLayout.matches) {
             if (event.pointerType === 'touch') swipeStart = event.clientX;
             return;
@@ -1886,17 +1675,9 @@ main > section.plan > .wrap{max-width:1400px}
           card.classList.add("is-previewed");
         }
         const overview = document.querySelector("#overview");
-        const service = document.querySelector("#service");
         const goalStorageKey = "jjanplan.selectedGoal";
-        overview.addEventListener("jjanplan:choose-goal", event => {
-          const card = slides.find(slide => slide.dataset.goal === event.detail.id);
-          if (card) rememberGoal(card);
-        });
         function applyGoal(card) {
           const goal = {id: card.dataset.goal, name: card.dataset.planName || card.querySelector("strong").textContent, description: card.querySelector("small").textContent};
-          if (!desktopLayout.matches) {
-            slides.forEach(slide => slide.setAttribute("aria-pressed", String(slide === card)));
-          }
           overview.dataset.selectedGoal = goal.id;
           overview.dataset.selectedGoalName = goal.name;
           overview.dataset.selectedGoalDescription = goal.description;
@@ -1925,24 +1706,12 @@ main > section.plan > .wrap{max-width:1400px}
             if (focusedCard === card) focusedCard = null;
             updatePreview();
           });
-          card.addEventListener("click", () => {
-            if (desktopLayout.matches) {
-              showGoalPopup(card);
-              return;
-            }
-            goToGoal(card);
-          });
+          card.addEventListener("click", () => openPlanCard(card));
         }
         function rememberGoal(card) {
           applyGoal(card);
           try { localStorage.setItem(goalStorageKey, card.dataset.goal); } catch { /* Selection is held in the page. */ }
         }
-        function goToGoal(card) {
-          rememberGoal(card);
-          service.focus({preventScroll: true});
-          service.scrollIntoView({behavior: desktopLayout.matches || matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
-        }
-        syncDesktopCards();
         window.addEventListener("resize", updatePreview);
         const finePointer = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
         for (const card of document.querySelectorAll('.service-stat-grid .hero-stat')) {
@@ -1972,63 +1741,11 @@ main > section.plan > .wrap{max-width:1400px}
     </header>
     <div id="overview" tabindex="-1">
       <div class="plan-grid">
-        <div class="plan-column">
-          <p class="plan-column-label">MY GOAL</p>
-          <article class="plan-panel plan-goal">
-            <div class="plan-goal-top">
-              <p id="plan-goal-name"></p>
-              <button type="button" id="plan-change" class="plan-change" aria-haspopup="dialog">목표 변경 <span aria-hidden="true">↗</span></button>
-            </div>
-            <div class="plan-goal-copy">
-              <h3 id="plan-goal-title"></h3>
-              <p id="plan-goal-description" class="plan-goal-description"></p>
-            </div>
-            <div class="plan-goal-art" id="plan-goal-art">
-              <picture>
-                <source id="plan-mobile-image" media="(max-width: 620px)" type="image/png">
-                <img id="plan-image" alt="" width="1254" height="1254">
-              </picture>
-            </div>
-            <div class="plan-goal-body">
-              <label for="plan-target">목표 금액</label>
-              <div class="plan-money"><input id="plan-target" type="text" inputmode="numeric" value="10,000,000" aria-describedby="plan-target-error"><span>원</span></div>
-              <small id="plan-target-error" class="plan-error"></small>
-            </div>
-          </article>
-        </div>
-        <div class="plan-column">
-          <p class="plan-column-label">MY PLAN</p>
-          <article class="plan-panel plan-controls">
-            <label for="plan-monthly-slider">매달 얼마를 모을까요?</label>
-            <div class="plan-money"><input id="plan-monthly" type="text" inputmode="numeric" value="500,000" aria-label="월 납입 금액 직접 입력" aria-describedby="plan-monthly-error"><span>원</span></div>
-            <small id="plan-monthly-error" class="plan-error"></small>
-            <div class="plan-presets" role="group" aria-label="월 납입 금액 빠른 선택">
-              <button type="button" data-monthly="200000" aria-pressed="false">20만 원</button>
-              <button type="button" data-monthly="300000" aria-pressed="false">30만 원</button>
-              <button type="button" data-monthly="500000" aria-pressed="false">50만 원</button>
-              <button type="button" data-monthly="1000000" aria-pressed="false">100만 원</button>
-            </div>
-            <input id="plan-monthly-slider" type="range" min="100000" max="1500000" step="50000" value="500000">
-            <div class="plan-extents"><span>10만 원</span><span>150만 원</span></div>
-            <label for="plan-split">나에게 맞는 저축과 투자 비율을 찾아보세요.</label>
-            <div class="plan-breakdown"><div><small>저축 <span id="plan-saving-pct"></span></small><strong id="plan-saving-amount"></strong></div><div><small>투자 <span id="plan-invest-pct"></span></small><strong id="plan-invest-amount"></strong></div></div>
-            <input id="plan-split" type="range" min="0" max="100" step="5" value="70">
-            <details class="plan-assumptions">
-              <summary>수익률 가정 바꾸기</summary>
-              <div class="plan-rates">
-                <label>저축 연이율 (%)<input id="plan-saving-rate" type="number" min="0" max="100" step="any" value="3"></label>
-                <label>투자 연수익률 (%)<input id="plan-invest-rate" type="number" min="-100" max="100" step="any" value="6"></label>
-                <label>손실 시나리오 연수익률 (%)<input id="plan-loss-rate" type="number" min="-100" max="0" step="any" value="-10"></label>
-              </div>
-              <small id="plan-rate-error" class="plan-error"></small>
-            </details>
-          </article>
-        </div>
-        <div class="plan-column plan-column--future">
+        <div class="plan-column plan-column--future" hidden>
           <p class="plan-column-label">MY FUTURE</p>
           <article class="plan-results" aria-labelledby="plan-result-title">
           <div class="plan-result-head">
-            <h3 id="plan-result-title">당신의 목표까지, 앞으로</h3>
+            <h3 id="plan-result-title" tabindex="-1">당신의 목표까지, 앞으로</h3>
             <output id="plan-duration" aria-live="polite"></output>
             <p class="plan-result-summary">매달 <strong id="plan-summary-monthly"></strong>으로 만들어가는 <strong id="plan-summary-target"></strong></p>
           </div>
@@ -2063,10 +1780,6 @@ main > section.plan > .wrap{max-width:1400px}
         </article>
         </div>
       </div>
-      <dialog id="plan-goal-picker" class="plan-goal-picker" aria-labelledby="plan-picker-title">
-        <header><h4 id="plan-picker-title">어떤 목표를 이루고 싶나요?</h4><form method="dialog"><button type="submit">닫기</button></form></header>
-        <div class="plan-goal-options" id="plan-goal-options"></div>
-      </dialog>
       <p class="plan-disclaimer">월말 납입과 월복리 적용 · 초기 자산 0원 · 세금과 수수료 제외 · 최대 100년 계산<br>※ 본 결과는 가정된 수익률을 기반으로 한 시뮬레이션이며, 실제 수익률과 목표 달성 기간은 달라질 수 있습니다. 투자에는 원금 손실 가능성이 있습니다.</p>
     </div>
   </div>
@@ -2093,11 +1806,11 @@ main > section.plan > .wrap{max-width:1400px}
 <script>
 (() => {
   const goals = {
-    home: ['나만의 공간을 마련하기까지', 100000000],
-    travel: ['꿈꾸던 곳으로 떠나기까지', 3000000],
-    savings: ['나의 첫 목돈을 만들기까지', 10000000],
-    learning: ['더 나은 나를 만들기까지', 5000000],
-    freedom: ['비상금을 마련하기까지', 50000000]
+    home: 100000000,
+    travel: 3000000,
+    savings: 10000000,
+    learning: 5000000,
+    freedom: 50000000
   };
   const minMonthly = 100000;
   const maxMonthly = 1500000;
@@ -2116,8 +1829,10 @@ main > section.plan > .wrap{max-width:1400px}
   let monthlyAmount = 500000;
   let rates = [3, 6, -10];
   const counters = new Map();
-  const presets = [...overview.querySelectorAll('[data-monthly]')];
-  const picker = get('goal-picker');
+  const controls = document.querySelector('.hero .plan-controls');
+  const presets = [...controls.querySelectorAll('[data-monthly]')];
+  const results = overview.querySelector('.plan-column--future');
+  const controlsCard = controls.parentElement;
   const formatMoney = amount => won.format(Math.round(amount)) + '원';
   function formatSummaryMoney(amount) {
     const parts = [];
@@ -2176,7 +1891,7 @@ main > section.plan > .wrap{max-width:1400px}
     state.frame = requestAnimationFrame(tick);
   }
 
-  function render() {
+  function render(updateResults = false) {
     const savingPct = Number(splitSlider.value);
     const saving = Math.round(monthlyAmount * savingPct / 100);
     const investment = monthlyAmount - saving;
@@ -2192,6 +1907,8 @@ main > section.plan > .wrap{max-width:1400px}
     monthlySlider.style.setProperty('--fill', ((Number(monthlySlider.value) - minMonthly) / (maxMonthly - minMonthly) * 100) + '%');
     splitSlider.setAttribute('aria-valuetext', '저축 ' + savingPct + '%, 투자 ' + (100 - savingPct) + '%');
     monthlySlider.setAttribute('aria-valuetext', formatMoney(Number(monthlySlider.value)));
+
+    if (!updateResults || results.hidden) return;
 
     const result = project(targetAmount, saving, investment, savingRate, investingRate);
     const loss = project(targetAmount, saving, investment, savingRate, lossRate);
@@ -2280,7 +1997,7 @@ main > section.plan > .wrap{max-width:1400px}
       monthlySlider.dispatchEvent(new Event('input'));
     });
   }
-  splitSlider.addEventListener('input', render);
+  splitSlider.addEventListener('input', () => render());
   for (const input of rateInputs) {
     input.addEventListener('input', () => {
       const error = get('rate-error');
@@ -2296,46 +2013,29 @@ main > section.plan > .wrap{max-width:1400px}
 
   function selectGoal(id) {
     if (!Object.hasOwn(goals, id) || selectedGoal === id) return;
-    const card = document.querySelector('.hero-photo[data-goal="' + id + '"]');
-    const photo = card.querySelector('img');
-    const name = card.dataset.planName || card.querySelector('strong').textContent;
-    const [title, defaultTarget] = goals[id];
     selectedGoal = id;
-    get('goal-art').dataset.goal = id;
-    get('mobile-image').srcset = photo.srcset;
-    get('image').src = photo.src;
-    get('image').alt = name;
-    get('goal-name').textContent = name;
-    get('goal-description').textContent = (card.querySelector('.mobile-goal-description') || card.querySelector('small')).textContent;
-    get('goal-title').textContent = id === 'savings' ? '나의 첫 목돈 만들기' : title;
-    targetAmount = defaultTarget;
+    targetAmount = goals[id];
     targetInput.value = won.format(targetAmount);
     clearError(targetInput, get('target-error'));
     render();
   }
 
-  overview.addEventListener('jjanplan:goal-selected', event => selectGoal(event.detail.id));
-  for (const card of document.querySelectorAll('.hero-photo[data-goal]')) {
-    const id = card.dataset.goal;
-    if (!Object.hasOwn(goals, id) || get('goal-options').querySelector('[data-goal="' + id + '"]')) continue;
-    const option = document.createElement('button');
-    option.type = 'button';
-    option.dataset.goal = id;
-    option.textContent = card.dataset.planName || card.querySelector('strong').textContent;
-    option.addEventListener('click', () => {
-      overview.dispatchEvent(new CustomEvent('jjanplan:choose-goal', {detail: {id}}));
-      picker.close();
-    });
-    get('goal-options').append(option);
-  }
-  get('change').addEventListener('click', () => {
-    for (const option of get('goal-options').children) {
-      option.setAttribute('aria-pressed', String(option.dataset.goal === selectedGoal));
-    }
-    picker.showModal();
-    get('goal-options').querySelector('[aria-pressed=true]')?.focus();
+  controls.addEventListener('submit', event => {
+    event.preventDefault();
+    if (targetInput.hasAttribute('aria-invalid') || monthlyInput.hasAttribute('aria-invalid') || get('rate-error').textContent) return;
+    results.hidden = false;
+    render(true);
+    const title = get('result-title');
+    title.focus({preventScroll: true});
+    results.scrollIntoView({block: 'start', behavior: reducedMotion.matches ? 'instant' : 'smooth'});
   });
 
+  overview.addEventListener('jjanplan:goal-selected', event => {
+    if (!controlsCard.hidden && selectedGoal !== event.detail.id) {
+      results.hidden = true;
+    }
+    selectGoal(event.detail.id);
+  });
   selectGoal(overview.dataset.selectedGoal || 'savings');
 })();
 </script>
