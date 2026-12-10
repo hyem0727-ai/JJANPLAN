@@ -684,10 +684,12 @@ main > section.plan > .wrap{max-width:1400px}
   .hero .hero-deck {
     width: 100%;
     max-width: none;
-    overflow: clip;
+    overflow-x: clip;
+    overflow-y: visible;
   }
   .hero .hero-carousel {
-    --mobile-art-height: min(65vw, 345px);
+    --mobile-art-height: min(59vw, 320px);
+    --mobile-art-inset: 28px;
     display: flex;
     height: auto;
     touch-action: pan-y pinch-zoom;
@@ -706,7 +708,7 @@ main > section.plan > .wrap{max-width:1400px}
     inset: auto;
     width: 100%;
     height: 100%;
-    min-height: calc(var(--mobile-art-height) + 80px);
+    min-height: calc(var(--mobile-art-height) + var(--mobile-art-inset) + 68px);
     aspect-ratio: auto;
     overflow: visible;
     border: 0;
@@ -727,15 +729,16 @@ main > section.plan > .wrap{max-width:1400px}
   .hero-carousel .hero-photo[data-goal="learning"] { --art-size: 1.29679; --art-top: 0.14168; --art-mid: 0.64478; }
   .hero-carousel .hero-photo[data-goal="freedom"] { --art-size: 1.29814; --art-top: 0.14493; --art-mid: 0.63872; }
   .hero-carousel .hero-desktop-frame .hero-photo-image {
-    inset: calc(4px - var(--mobile-art-height) * var(--art-top)) auto auto calc(50% - var(--mobile-art-height) * var(--art-mid));
+    inset: calc(var(--mobile-art-inset) - var(--mobile-art-height) * var(--art-top)) auto auto calc(50% - var(--mobile-art-height) * var(--art-mid));
     width: calc(var(--mobile-art-height) * var(--art-size));
     height: auto;
     padding: 0;
     object-fit: contain;
     pointer-events: none;
   }
+  .hero-carousel .hero-desktop-frame > .hero-photo[aria-expanded="true"] .hero-photo-image { scale: 1; }
   .hero-carousel .hero-photo-caption {
-    inset: calc(var(--mobile-art-height) + 20px) 0 auto;
+    inset: calc(var(--mobile-art-height) + var(--mobile-art-inset) + 12px) 0 auto;
     display: grid;
     justify-items: center;
     gap: 2px;
@@ -781,6 +784,7 @@ main > section.plan > .wrap{max-width:1400px}
     background: #B8C7B8;
   }
   .hero-mobile-controls button[aria-current="true"]::before { background: #183D2D; }
+  .hero.has-plan-controls .hero-plan-reveal { margin-block-start: 8px; }
   .hero-mobile-controls [role="status"] {
     position: absolute;
     width: 1px;
@@ -1019,7 +1023,8 @@ main > section.plan > .wrap{max-width:1400px}
   opacity:.27;transform:scale(.83);transform-origin:50% 100%;
   transition:transform .3s cubic-bezier(.2,.7,.3,1),opacity .3s ease;
 }
-.growth-experience .growth-stage.is-grown .growth-art {opacity:1;transform:scale(1)}
+.growth-experience .growth-stage.is-grown .growth-art {opacity:.62;transform:scale(1)}
+.growth-experience .growth-stage[data-active] .growth-art {opacity:1;transform:scale(1.06)}
 .growth-experience [data-stage="0"] {--growth-size:.62}
 .growth-experience [data-stage="1"] {--growth-size:.74}
 .growth-experience [data-stage="2"] {--growth-size:.87}
@@ -1045,9 +1050,9 @@ main > section.plan > .wrap{max-width:1400px}
 .growth-experience .growth-sparks span:nth-child(2) {left:51%;top:2%}
 .growth-experience .growth-sparks span:nth-child(3) {right:3%;top:31%}
 .growth-experience .growth-sparks span {color:#B88831;text-shadow:0 0 9px #E8BC6759}
-.growth-experience .is-grown .growth-sparks span {animation-name:growth-spark;animation-duration:1.05s;animation-fill-mode:both}
+.growth-experience .is-celebrating .growth-sparks span {animation-name:growth-spark;animation-duration:1.05s;animation-fill-mode:both}
 @keyframes growth-spark {0%,100%{opacity:0;transform:translateY(7px) scale(.45)}45%{opacity:1;transform:translateY(-6px) scale(1.12)}}
-.growth-experience .growth-controls {max-width:510px;margin:clamp(40px,4vw,48px) auto 0}
+.growth-experience .growth-controls {max-width:510px;margin:clamp(28px,3vw,40px) auto 0}
 .growth-experience .growth-readout {display:grid;justify-items:center;gap:10px}
 .growth-experience .growth-label {margin:0;color:#496256;}
 .growth-experience .growth-amounts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,48px);margin:24px 0 0}
@@ -1055,12 +1060,67 @@ main > section.plan > .wrap{max-width:1400px}
 .growth-experience .growth-amounts dt {color:#496256;}
 .growth-experience .growth-amounts dd {margin:0;overflow-wrap:anywhere}
 .growth-experience .growth-message {
-  min-height:1lh;color:var(--growth-green);margin-top:24px;
+  display:grid;place-items:center;min-height:1lh;color:var(--growth-green);margin-top:24px;
   opacity:0;transform:translateY(5px);transition:opacity .3s ease,transform .3s ease;
 }
 .growth-experience .growth-message.is-complete {opacity:1;transform:none}
+.growth-experience .growth-check-heading {display:grid}
+.growth-experience .growth-check-heading > * {grid-area:1 / 1}
+.growth-experience .growth-question {visibility:hidden;opacity:1;transform:none;transition:none}
+.growth-experience .is-check-visible .growth-question {visibility:visible}
+.growth-experience .is-check-visible #growth-message,
+.growth-experience[data-personal] #growth-message {visibility:hidden}
+.growth-experience .growth-adjustment {
+  width:min(100%,500px);margin:clamp(16px,2vw,24px) auto 0;visibility:hidden;
+}
+.growth-experience .is-check-visible .growth-adjustment {visibility:visible}
+@media(prefers-reduced-motion:no-preference) {
+  .growth-experience .is-check-visible .growth-question,
+  .growth-experience .is-check-visible .growth-adjustment-copy,
+  .growth-experience .is-check-visible .growth-money-field,
+  .growth-experience .is-check-visible .growth-remaining {animation:growth-adjustment-enter .45s ease-out both}
+  .growth-experience .is-check-visible .growth-adjustment-copy {animation-delay:.08s}
+  .growth-experience .is-check-visible .growth-money-field,
+  .growth-experience .is-check-visible .growth-remaining {animation-delay:.1s}
+}
+.growth-experience .growth-adjustment-copy {margin:0 0 14px;color:#496256}
+.growth-experience .growth-money-field {
+  display:flex;align-items:center;min-height:54px;gap:10px;padding-inline:16px;
+  border:1px solid #CEDCCB;border-radius:16px;background:#F5F3ED;color:var(--growth-green);
+}
+.growth-experience .growth-money-field:focus-within {border-color:#6A9A7E;outline:2px solid #6A9A7E45}
+.growth-experience .growth-money-field input {
+  flex:1;min-width:0;min-height:52px;padding:0;border:0;outline:0;background:transparent;
+  color:inherit;font:inherit;font-size:var(--growth-detail-size);font-weight:var(--weight-bold);
+  letter-spacing:var(--tracking-card);
+}
+.growth-experience .growth-money-field input::placeholder {color:#496256;font-size:var(--type-body);font-weight:var(--weight-regular)}
+.growth-experience .growth-remaining {margin:8px 0 0;color:#496256;overflow-wrap:anywhere;visibility:hidden}
+.growth-experience[data-personal] .is-check-visible .growth-remaining {visibility:visible}
+.growth-experience .growth-remaining strong {color:var(--growth-green)}
+.growth-experience[data-personal] .growth-readout {container-type:inline-size}
+.growth-experience[data-personal] .growth-percent {
+  max-width:100%;font-size:clamp(24px,calc(148cqi / var(--growth-rate-length, 3)),var(--growth-value-size));
+}
+.growth-experience[data-personal] #growth-percent-value {min-width:0;white-space:normal;overflow-wrap:anywhere}
+.growth-experience[data-personal] .growth-stage .growth-art {
+  opacity:.35;transform:scale(1);transition:opacity .45s ease-in-out,transform .45s ease-in-out;
+}
+.growth-experience[data-personal] .growth-stage[data-active] .growth-art {
+  opacity:1;transform:scale(1.08);
+}
+.growth-experience[data-personal] .growth-art::before {
+  content:"";position:absolute;inset:12% 2% 1%;pointer-events:none;opacity:0;
+  background:radial-gradient(ellipse at 50% 62%,#C4DEC099,transparent 68%);
+  transition:opacity .45s ease-in-out;
+}
+.growth-experience[data-personal] .growth-stage[data-active] .growth-art::before {opacity:1}
+.growth-experience[data-personal] .growth-stage strong {color:#6B8776;font-weight:var(--weight-semibold)}
+.growth-experience[data-personal] .growth-stage[data-active] strong {color:#256044;font-weight:var(--weight-bold)}
+@keyframes growth-adjustment-enter {from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 .growth-experience .growth-note {color:#496256;margin-top:12px}
 @media(max-width:620px) {
+  .growth-experience .growth-message {min-height:2lh}
   .growth-experience .growth-stages {grid-template-columns:minmax(0,1fr);gap:0;margin-top:15px}
   .growth-experience .growth-stage {
     grid-area:1/1;
@@ -1083,8 +1143,8 @@ main > section.plan > .wrap{max-width:1400px}
     transform:scale(.95);
     transition:transform .225s ease-out;
   }
-  .growth-experience .growth-stage[data-active] .growth-art {transform:scale(1)}
-  .growth-experience .growth-stage.is-grown .growth-sparks span {animation-duration:.4s}
+  .growth-experience .growth-stage[data-active] .growth-art {transform:scale(1.06)}
+  .growth-experience .growth-stage.is-celebrating .growth-sparks span {animation-duration:.4s}
   @media(prefers-reduced-motion:reduce) {
     .growth-experience .growth-stage,
     .growth-experience .growth-stage[data-active],
@@ -1093,8 +1153,10 @@ main > section.plan > .wrap{max-width:1400px}
 }
 @media(prefers-reduced-motion:reduce) {
   .growth-experience .growth-art,
+  .growth-experience[data-personal] .growth-stage .growth-art,
+  .growth-experience[data-personal] .growth-art::before,
   .growth-experience .growth-message {transition:none}
-  .growth-experience .is-grown .growth-sparks span {animation:none}
+  .growth-experience .is-celebrating .growth-sparks span {animation:none}
 }
 
 
@@ -1382,7 +1444,20 @@ main > section.plan > .wrap{max-width:1400px}
           rememberGoal(card);
           updatePointer();
           if (!switching) panelTitle.focus({preventScroll: true});
-          else if (!reducedScramble.matches) {
+          if (mobileLayout.matches) {
+            const deck = carousel.closest('.hero-deck');
+            const deckTop = deck.getBoundingClientRect().top;
+            const headerBottom = header.getBoundingClientRect().bottom;
+            const panelTop = panel.getBoundingClientRect().top;
+            const viewportHeight = window.visualViewport?.height ?? window.innerHeight;
+            if (deckTop < headerBottom || panelTop + 44 > viewportHeight) {
+              window.scrollTo({
+                top: window.scrollY + deckTop - headerBottom,
+                behavior: reducedScramble.matches ? 'instant' : 'smooth'
+              });
+            }
+          }
+          if (switching && !reducedScramble.matches) {
             cardTransition?.cancel();
             cardTransition = panel.querySelector('form').animate([{opacity: .75}, {opacity: 1}], {duration: 180, easing: 'ease-out'});
           }
@@ -1607,23 +1682,57 @@ main > section.plan > .wrap{max-width:1400px}
           </section>
         </article>
         <article class="plan-bento-card plan-insight plan-peers" aria-labelledby="plan-peers-title">
-          <p class="plan-column-label">MY PEERS</p>
-          <h3 id="plan-peers-title">내 또래는 얼마나 모으고 있을까요?</h3>
-          <dl id="plan-peer-stats" class="plan-peer-stats"></dl>
-          <p class="plan-insight-note">사람마다 시작점도, 속도도 달라요.</p>
-          <ul id="plan-peer-sources" class="plan-peer-sources"></ul>
+          <p id="plan-peers-title" class="plan-column-label">MY PEERS</p>
+          <button type="button" class="plan-insight-toggle" aria-label="또래 통계 보기" aria-expanded="false" aria-controls="plan-peers-details">
+            <span aria-hidden="true">↗</span>
+          </button>
+          <div class="plan-insight-stage">
+            <div class="plan-insight-question">
+              <div class="plan-insight-copy">
+                <h3><span>내 또래는 얼마나</span> <span>모으고 있을까요?</span></h3>
+                <p>나와 비슷한 또래의 저축 현황이 궁금하다면</p>
+                <span class="plan-insight-invite" aria-hidden="true">확인해 보기 →</span>
+              </div>
+              <div class="plan-insight-art">
+                <img class="plan-insight-mascot" src="jjanplan-peer-curiosity.png" width="1343" height="1171" alt="">
+              </div>
+            </div>
+            <div id="plan-peers-details" class="plan-insight-details" inert>
+              <h3>내 또래는 얼마나 모으고 있을까요?</h3>
+              <dl id="plan-peer-stats" class="plan-peer-stats"></dl>
+              <p class="plan-insight-note">사람마다 시작점도, 속도도 달라요.</p>
+              <ul id="plan-peer-sources" class="plan-peer-sources"></ul>
+            </div>
+          </div>
         </article>
         <article class="plan-bento-card plan-insight plan-small-change" aria-labelledby="plan-change-title">
-          <p class="plan-column-label">SMALL CHANGE</p>
-          <h3 id="plan-change-title">작은 변화가 만드는 큰 차이</h3>
-          <p class="plan-change-prompt">매달 10만 원 더 모은다면?</p>
-          <div id="plan-change-periods" class="plan-change-periods" hidden>
-            <span id="plan-change-current"></span>
-            <span class="plan-change-arrow" aria-hidden="true">→</span>
-            <strong id="plan-change-extra"></strong>
+          <p id="plan-change-title" class="plan-column-label">SMALL CHANGE</p>
+          <button type="button" class="plan-insight-toggle" aria-label="추가 저축 결과 보기" aria-expanded="false" aria-controls="plan-change-details">
+            <span aria-hidden="true">↗</span>
+          </button>
+          <div class="plan-insight-stage">
+            <div class="plan-insight-question">
+              <div class="plan-insight-copy">
+                <h3><span>조금 더</span> <span>저축해 볼까요?</span></h3>
+                <p>작은 변화가 만드는 미래를 확인해 보세요.</p>
+                <span class="plan-insight-invite" aria-hidden="true">확인해 보기 →</span>
+              </div>
+              <div class="plan-insight-art">
+                <img class="plan-insight-mascot" src="jjanplan-saving-sprout.png" width="1369" height="1149" alt="">
+              </div>
+            </div>
+            <div id="plan-change-details" class="plan-insight-details" inert>
+              <h3>작은 변화가 만드는 큰 차이</h3>
+              <p class="plan-change-prompt">매달 10만 원 더 모은다면?</p>
+              <div id="plan-change-periods" class="plan-change-periods" hidden>
+                <span id="plan-change-current"></span>
+                <span class="plan-change-arrow" aria-hidden="true">→</span>
+                <strong id="plan-change-extra"></strong>
+              </div>
+              <p id="plan-change-result" class="plan-change-result" aria-live="polite"></p>
+              <p class="plan-insight-note">작은 실천이 목표를 앞당겨요.</p>
+            </div>
           </div>
-          <p id="plan-change-result" class="plan-change-result" aria-live="polite"></p>
-          <p class="plan-insight-note">작은 실천이 목표를 앞당겨요.</p>
         </article>
       </div>
       <p class="plan-disclaimer">월말 납입과 월복리 적용 · 초기 자산 0원 · 세금과 수수료 제외 · 최대 100년 계산<br>※ 본 결과는 가정된 수익률을 기반으로 한 시뮬레이션이며, 실제 수익률과 목표 달성 기간은 달라질 수 있습니다. 투자에는 원금 손실 가능성이 있습니다.</p>
@@ -1695,23 +1804,76 @@ main > section.plan > .wrap{max-width:1400px}
     }
   ];
 
+  const peerValues = [];
   for (const stat of peerStats) {
     const row = document.createElement('div');
     const label = document.createElement('dt');
     const value = document.createElement('dd');
+    const number = document.createElement('span');
+    const numberSlot = document.createElement('span');
     const unit = document.createElement('span');
     const citation = document.createElement('li');
     const source = document.createElement('a');
     label.textContent = stat.label;
-    value.textContent = won.format(stat.amount);
+    numberSlot.className = 'plan-peer-number';
+    number.dataset.value = won.format(stat.amount);
+    numberSlot.dataset.value = number.dataset.value;
+    number.textContent = number.dataset.value;
+    numberSlot.append(number);
     unit.textContent = '만 원';
-    value.append(' ', unit);
+    value.append(numberSlot, ' ', unit);
+    peerValues.push(number);
     row.append(label, value);
     get('peer-stats').append(row);
     source.textContent = stat.source;
     source.href = stat.url;
     citation.append(`${stat.year}년 · ${stat.age} · ${stat.population} · `, source);
     get('peer-sources').append(citation);
+  }
+
+  let peerFrame;
+  function showPeerValues(animate) {
+    cancelAnimationFrame(peerFrame);
+    if (!animate || reducedMotion.matches) {
+      peerValues.forEach(number => { number.textContent = number.dataset.value; });
+      return;
+    }
+
+    const started = performance.now();
+    function tick(now) {
+      const progress = Math.max(0, Math.min(1, (now - started - 130) / 420));
+      peerValues.forEach((number, index) => {
+        const amount = peerStats[index].amount;
+        const precision = Number.isInteger(amount) ? 1 : 10;
+        number.textContent = won.format(Math.round(amount * (1 - (1 - progress) ** 3) * precision) / precision);
+      });
+      if (progress < 1) peerFrame = requestAnimationFrame(tick);
+    }
+    peerValues.forEach(number => { number.textContent = '0'; });
+    peerFrame = requestAnimationFrame(tick);
+  }
+
+  for (const button of results.querySelectorAll('.plan-insight-toggle')) {
+    const card = button.closest('.plan-insight');
+    const question = card.querySelector('.plan-insight-question');
+    const details = document.getElementById(button.getAttribute('aria-controls'));
+    const openLabel = button.getAttribute('aria-label');
+    function setOpen(open) {
+      button.setAttribute('aria-expanded', String(open));
+      button.setAttribute('aria-label', open ? '상세 정보 닫기' : openLabel);
+      button.firstElementChild.textContent = open ? '×' : '↗';
+      card.toggleAttribute('data-open', open);
+      question.inert = open;
+      details.inert = !open;
+      if (card.classList.contains('plan-peers')) showPeerValues(open);
+    }
+
+    button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') === 'false'));
+    card.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !card.hasAttribute('data-open')) return;
+      setOpen(false);
+      button.focus();
+    });
   }
 
   if (!reducedMotion.matches && 'IntersectionObserver' in window) {
@@ -2016,13 +2178,27 @@ main > section.plan > .wrap{max-width:1400px}
     <div class="growth-controls">
       <div class="growth-readout">
         <span class="growth-percent" id="growth-percent"><span id="growth-percent-value">0</span><span class="growth-percent-sign">%</span></span>
-        <span class="growth-label">목표 달성률</span>
+        <span class="growth-label" id="growth-rate-label">성장 체험 · 예시 달성률</span>
       </div>
       <dl class="growth-amounts">
-        <div><dt>현재 모은 금액</dt><dd id="growth-saved">0원</dd></div>
+        <div><dt id="growth-saved-label">예시로 모은 금액</dt><dd id="growth-saved">0원</dd></div>
         <div><dt>목표 금액</dt><dd id="growth-target">—</dd></div>
       </dl>
-      <p class="growth-message" id="growth-message" role="status"></p>
+      <div class="growth-check">
+        <div class="growth-check-heading">
+          <p class="growth-message" id="growth-message" role="status"></p>
+          <p class="growth-message growth-question">지금, 나의 짠이는 얼마나 자랐을까요?</p>
+        </div>
+        <div class="growth-adjustment">
+          <p class="growth-adjustment-copy" id="growth-adjustment-copy">지금까지 모은 금액을 입력하고 나의 성장 단계를 확인해 보세요.</p>
+          <div class="growth-money-field">
+            <input id="growth-saved-input" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"
+              placeholder="지금까지 모은 금액" aria-label="지금까지 모은 금액" aria-describedby="growth-adjustment-copy" disabled>
+            <span aria-hidden="true">원</span>
+          </div>
+          <p class="growth-remaining">남은 목표 금액 <strong id="growth-remaining">—</strong></p>
+        </div>
+      </div>
       <p class="growth-note" id="growth-note">성장 체험을 위한 예시이며 실제 저축 내역과는 무관해요.</p>
     </div>
   </div>
@@ -2030,27 +2206,47 @@ main > section.plan > .wrap{max-width:1400px}
 <script>
 (() => {
   const section = document.querySelector('.growth-experience');
+  const stageList = section.querySelector('.growth-stages');
   const stages = [...section.querySelectorAll('.growth-stage')];
-  const thresholds = [1, 25, 50, 100];
+  const tree = stages.at(-1);
+  const sparks = tree.querySelector('.growth-sparks');
+  const thresholds = [0, 30, 70, 100];
   const mobileGrowth = matchMedia('(max-width: 620px)');
   const percentValue = document.getElementById('growth-percent-value');
+  const rateLabel = document.getElementById('growth-rate-label');
+  const savedLabel = document.getElementById('growth-saved-label');
   const saved = document.getElementById('growth-saved');
   const target = document.getElementById('growth-target');
   const message = document.getElementById('growth-message');
+  const growthCheck = section.querySelector('.growth-check');
+  const amountInput = document.getElementById('growth-saved-input');
+  const remaining = document.getElementById('growth-remaining');
+  const completionMessage = '짠! 드디어 목표를 이루었어요.';
   const goalInput = document.getElementById('plan-target');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const won = new Intl.NumberFormat('ko-KR');
   let goalAmount = 0;
   let rate = 0;
   let activeStage = 0;
-  let started = false;
-  let frameId = null;
-  let lastScrollY = null;
-  let hasScrolled = false;
+  let visit = null;
+  let personalAmount = null;
+  let formattedInput = '';
+  let percentTransition;
 
   function showAmounts() {
-    saved.textContent = won.format(Math.round(goalAmount * (rate / 100))) + '원';
+    const isPersonal = section.hasAttribute('data-personal');
+    const currentAmount = isPersonal ? personalAmount : Math.round(goalAmount * (rate / 100));
+    const rateCaption = isPersonal ? '나의 목표 달성률' : '성장 체험 · 예시 달성률';
+    if (rateLabel.textContent !== rateCaption) {
+      rateLabel.textContent = rateCaption;
+      savedLabel.textContent = isPersonal ? '현재 모은 금액' : '예시로 모은 금액';
+    }
+    saved.textContent = won.format(currentAmount) + '원';
     target.textContent = won.format(goalAmount) + '원';
+    if (isPersonal) {
+      const balance = BigInt(goalAmount) - personalAmount;
+      remaining.textContent = won.format(balance > 0n ? balance : 0n) + '원';
+    }
   }
 
   function syncGoal() {
@@ -2058,112 +2254,191 @@ main > section.plan > .wrap{max-width:1400px}
     if (goalInput.getAttribute('aria-invalid') !== 'true' && Number.isSafeInteger(amount) && amount > 0) {
       goalAmount = amount;
     }
-    showAmounts();
+    if (section.hasAttribute('data-personal')) showPersonalAmount();
+    else showAmounts();
   }
 
-  function showRate(value) {
+  function showRate(value, display = String(value), animate = true) {
+    const isPersonal = section.hasAttribute('data-personal');
     rate = value;
-    percentValue.textContent = value;
+    if (percentValue.textContent !== display) {
+      percentValue.textContent = display;
+      if (isPersonal && animate && !reducedMotion.matches) {
+        percentTransition?.cancel();
+        percentTransition = percentValue.animate([{opacity: .65}, {opacity: 1}], {duration: 180, easing: 'ease-out'});
+      }
+    }
     showAmounts();
     let currentStage = 0;
     stages.forEach((stage, index) => {
-      if (value >= thresholds[index]) {
-        stage.classList.add('is-grown');
-        currentStage = index;
-      }
+      const reached = value >= thresholds[index];
+      stage.classList.toggle('is-grown', reached);
+      if (reached) currentStage = index;
     });
     if (currentStage !== activeStage) {
       stages[activeStage].removeAttribute('data-active');
       stages[currentStage].setAttribute('data-active', '');
       activeStage = currentStage;
     }
-    if (value === 100) {
-      message.classList.add('is-complete');
-      message.textContent = '짠! 드디어 목표를 이루었어요.';
+    setGrowthMessage(!isPersonal && value === 100 ? completionMessage : '');
+  }
+
+  function setGrowthMessage(text) {
+    message.classList.toggle('is-complete', Boolean(text));
+    if (message.textContent !== text) message.textContent = text;
+  }
+
+  function showPersonalAmount(animate = true) {
+    const goal = BigInt(goalAmount);
+    const wholePercent = goal > 0n ? personalAmount * 100n / goal : 0n;
+    const tenths = goal > 0n ? (personalAmount * 2000n + goal) / (goal * 2n) : 0n;
+    const decimal = tenths % 10n;
+    const display = won.format(tenths / 10n) + (decimal ? '.' + decimal : '');
+    section.setAttribute('data-personal', '');
+    percentValue.parentElement.style.setProperty('--growth-rate-length', display.length);
+    showRate(Number(wholePercent), display, animate);
+  }
+
+  async function finishIntro(run) {
+    if (!section.hasAttribute('data-personal')) showRate(100);
+    const reduce = reducedMotion.matches;
+    if (!reduce) {
+      tree.classList.add('is-celebrating');
+      run.sparkles = sparks.getAnimations({subtree: true});
     }
+    run.messageFade = message.animate(
+      reduce ? [{opacity: 1}, {opacity: 1}] : [{opacity: 1}, {opacity: 0}],
+      {delay: 1500, duration: reduce ? 0 : 240, easing: 'ease-in-out', fill: 'forwards'}
+    );
+    await Promise.allSettled([...run.sparkles, run.messageFade].map(animation => animation.finished));
+    if (visit !== run) return;
+    tree.classList.remove('is-celebrating');
+    setGrowthMessage('');
+    run.messageFade.cancel();
   }
 
   function play() {
-    if (started) return;
-    started = true;
+    if (visit) return;
+    const run = {frame: null, sparkles: [], messageFade: null};
+    visit = run;
     if (reducedMotion.matches) {
-      showRate(100);
+      finishIntro(run);
       return;
     }
     const startTime = performance.now();
-    const saplingRate = thresholds[2];
+    const rampMidpoint = 50;
     const originalDuration = 2800;
     // Solve the original ease-out ramp for the first frame that displays 50%.
-    const saplingTime = originalDuration * (1 - Math.sqrt(1 - (saplingRate - 1) / 99));
-    const earlyDuration = mobileGrowth.matches ? 1200 : saplingTime;
+    const midpointTime = originalDuration * (1 - Math.sqrt(1 - (rampMidpoint - 1) / 99));
+    const earlyDuration = mobileGrowth.matches ? 1200 : midpointTime;
     const treeDuration = 600;
     function frame(now) {
+      if (visit !== run) return;
+      run.frame = null;
       const elapsed = now - startTime;
-      const earlyProgress = elapsed / earlyDuration * (saplingTime / originalDuration);
+      const earlyProgress = elapsed / earlyDuration * (midpointTime / originalDuration);
       const lateProgress = Math.min(1, (elapsed - earlyDuration) / treeDuration);
       const value = elapsed < earlyDuration
-        ? Math.min(saplingRate - 1, 1 + Math.floor(99 * earlyProgress * (2 - earlyProgress)))
-        : saplingRate + Math.floor((100 - saplingRate) * lateProgress);
-      if (value !== rate) showRate(value);
-      frameId = value < 100 ? requestAnimationFrame(frame) : null;
+        ? Math.min(rampMidpoint - 1, 1 + Math.floor(99 * earlyProgress * (2 - earlyProgress)))
+        : rampMidpoint + Math.floor((100 - rampMidpoint) * lateProgress);
+      if (value === 100) finishIntro(run);
+      else {
+        if (!section.hasAttribute('data-personal') && value !== rate) showRate(value);
+        run.frame = requestAnimationFrame(frame);
+      }
     }
-    frameId = requestAnimationFrame(frame);
+    run.frame = requestAnimationFrame(frame);
+  }
+
+  function resetVisit() {
+    if (!visit) return;
+    const run = visit;
+    visit = null;
+    if (run.frame !== null) cancelAnimationFrame(run.frame);
+    run.sparkles.forEach(animation => animation.cancel());
+    run.messageFade?.cancel();
+    tree.classList.remove('is-celebrating');
+    percentTransition?.cancel();
+    section.removeAttribute('data-personal');
+    percentValue.parentElement.style.removeProperty('--growth-rate-length');
+    showRate(0);
+    stages[0].classList.remove('is-grown');
+  }
+
+  function checkVisibility() {
+    const bounds = section.getBoundingClientRect();
+    if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) {
+      resetVisit();
+      return;
+    }
+    const stageBounds = stageList.getBoundingClientRect();
+    const visibleHeight = Math.min(stageBounds.bottom, window.innerHeight) - Math.max(stageBounds.top, 0);
+    if (stageBounds.height > 0 && visibleHeight >= stageBounds.height * .25) play();
+  }
+
+  function updateGrowthCheck(visibleRatio) {
+    if (visibleRatio >= .1) {
+      growthCheck.classList.add('is-check-visible');
+      amountInput.disabled = false;
+      if (personalAmount !== null && !section.hasAttribute('data-personal')) showPersonalAmount(false);
+    } else if (visibleRatio === 0) {
+      growthCheck.classList.remove('is-check-visible');
+      amountInput.disabled = true;
+    }
   }
 
   goalInput.addEventListener('input', syncGoal);
   document.getElementById('overview').addEventListener('jjanplan:goal-selected', syncGoal);
   syncGoal();
-
-  function resetGrowth() {
-    if (!started) return;
-    if (frameId !== null) cancelAnimationFrame(frameId);
-    frameId = null;
-    started = false;
-    for (const stage of stages) stage.classList.remove('is-grown');
-    message.classList.remove('is-complete');
-    message.textContent = '';
-    showRate(0);
-  }
-
-  function checkEntry(position = section.getBoundingClientRect()) {
-    if (!started && hasScrolled && position.bottom > 0 && position.top <= window.innerHeight * .35) {
-      play();
+  amountInput.addEventListener('input', () => {
+    if (amountInput.disabled) return;
+    const value = amountInput.value;
+    if (!/^[\d,]*$/.test(value)) {
+      amountInput.value = formattedInput;
+      return;
     }
-  }
-
-  function onScroll() {
-    const scrollY = window.scrollY;
-    if (lastScrollY === null || scrollY === lastScrollY) return;
-    lastScrollY = scrollY;
-    hasScrolled = true;
-    if (started && 'IntersectionObserver' in window) return;
-    const position = section.getBoundingClientRect();
-    if (position.bottom <= 0 || position.top >= window.innerHeight) resetGrowth();
-    else checkEntry(position);
-  }
+    const digits = value.replace(/,/g, '');
+    const digitsAfterCursor = value.slice(amountInput.selectionEnd).replace(/,/g, '').length;
+    personalAmount = digits ? BigInt(digits) : null;
+    formattedInput = personalAmount === null ? '' : won.format(personalAmount);
+    if (value !== formattedInput) {
+      amountInput.value = formattedInput;
+      let cursor = formattedInput.length;
+      for (let remainingDigits = digitsAfterCursor; cursor > 0 && remainingDigits > 0;) {
+        cursor--;
+        if (formattedInput[cursor] !== ',') remainingDigits--;
+      }
+      amountInput.setSelectionRange(cursor, cursor);
+    }
+    if (personalAmount !== null) showPersonalAmount();
+    else {
+      section.removeAttribute('data-personal');
+      percentValue.parentElement.style.removeProperty('--growth-rate-length');
+      showRate(100);
+    }
+  });
 
   if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => {
-      const position = section.getBoundingClientRect();
-      if (entries.some(entry => !entry.isIntersecting) &&
-          (position.bottom <= 0 || position.top >= window.innerHeight)) {
-        resetGrowth();
-      } else {
-        checkEntry(position);
-      }
-    });
-    observer.observe(section);
-  }
+    const entryObserver = new IntersectionObserver(checkVisibility, {threshold: .25});
+    const exitObserver = new IntersectionObserver(checkVisibility);
+    entryObserver.observe(stageList);
+    exitObserver.observe(section);
 
-  // Establish the baseline after loading, without using the initial observer
-  // entry or restored page position as a scroll-triggered visit.
-  function armScroll() {
-    lastScrollY = window.scrollY;
-    hasScrolled = false;
+    const growthCheckObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) updateGrowthCheck(entry.isIntersecting ? entry.intersectionRatio : 0);
+    }, {threshold: [0, .001, .1]});
+    growthCheckObserver.observe(growthCheck);
+  } else {
+    function checkScroll() {
+      checkVisibility();
+      const bounds = growthCheck.getBoundingClientRect();
+      const visibleHeight = Math.max(0, Math.min(bounds.bottom, window.innerHeight) - Math.max(bounds.top, 0));
+      updateGrowthCheck(bounds.height > 0 ? visibleHeight / bounds.height : 0);
+    }
+    window.addEventListener('scroll', checkScroll, {passive: true});
+    window.addEventListener('resize', checkScroll);
+    checkScroll();
   }
-  if (document.readyState === 'complete') armScroll();
-  window.addEventListener('pageshow', armScroll);
-  window.addEventListener('scroll', onScroll, {passive:true});
 })();
 </script>
 </main>
@@ -2187,8 +2462,9 @@ main > section.plan > .wrap{max-width:1400px}
 <script>
 (() => {
   const reveal = document.querySelector('.footer-reveal');
-  const main = reveal.previousElementSibling;
-  const action = reveal.querySelector('.closing-action');
+  const card = reveal.querySelector('.closing-content');
+  const footerRow = reveal.querySelector('.footer .wrap');
+  const action = card.querySelector('.closing-action');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
   action.addEventListener('click', event => {
@@ -2200,69 +2476,45 @@ main > section.plan > .wrap{max-width:1400px}
     target.scrollIntoView({behavior:reducedMotion.matches ? 'instant' : 'smooth',block:'center'});
   });
 
-  const phases = [
-    ['.section-headline__title', .08, .48],
-    ['.section-headline__description', .22, .64],
-    ['.closing-action', .38, .82],
-    ['.footer .wrap', .56, 1]
-  ].map(([selector, start, end]) => ({item: reveal.querySelector(selector), start, end}));
-  const supported = CSS.supports('position', 'sticky');
-  const clamp = progress => Math.max(0, Math.min(1, progress));
-  let frame = null;
-  let height = 0;
-  let viewport = 0;
-  let sticky = false;
-  let stickyUnreliable = false;
-  let previousProgress;
+  if (!('IntersectionObserver' in window)) return;
 
-  function setSticky(enabled) {
-    sticky = enabled;
-    reveal.classList.toggle('footer-reveal--sticky', sticky);
-    main.classList.toggle('footer-reveal-cover', sticky);
+  const threshold = 0.12;
+  function showImmediately() {
+    reveal.classList.remove('is-pending', 'is-playing');
   }
 
-  function updateProgress() {
-    frame = null;
-    if (reducedMotion.matches || !height) return;
-    let visible = viewport - main.getBoundingClientRect().bottom;
-    if (sticky && visible > 0 && visible < height - 2
-        && !reveal.matches(':focus-within') && Math.abs(reveal.getBoundingClientRect().bottom - viewport) > 2) {
-      stickyUnreliable = true;
-      setSticky(false);
+  function resetWhenOutside() {
+    if (reducedMotion.matches) {
+      showImmediately();
+      return;
     }
-    if (!sticky) visible = viewport - reveal.getBoundingClientRect().top;
-    const distance = sticky ? height : Math.min(height, viewport);
-    const progress = visible >= distance - 1 ? 1 : clamp(visible / distance);
-    if (progress === previousProgress) return;
-    previousProgress = progress;
-    for (const {item, start, end} of phases) {
-      item.style.setProperty('--footer-item-progress', clamp((progress - start) / (end - start)));
-    }
+    const bounds = reveal.getBoundingClientRect();
+    if (bounds.top < document.documentElement.clientHeight && bounds.bottom > 0) return;
+    reveal.classList.remove('is-playing');
+    reveal.classList.add('is-pending');
   }
 
-  function scheduleProgress() {
-    if (frame === null && !reducedMotion.matches) frame = requestAnimationFrame(updateProgress);
-  }
+  const exitObserver = new IntersectionObserver(resetWhenOutside);
+  const entryObserver = new IntersectionObserver(([entry]) => {
+    if (entry.intersectionRatio < threshold || reducedMotion.matches) return;
+    reveal.classList.replace('is-pending', 'is-playing');
+  }, {threshold});
 
-  function measure() {
-    if (frame !== null) cancelAnimationFrame(frame);
-    height = reveal.getBoundingClientRect().height;
-    viewport = document.documentElement.clientHeight;
-    const visibleHeight = Math.min(viewport, window.visualViewport?.height ?? viewport);
-    setSticky(supported && !stickyUnreliable && !reducedMotion.matches && height < visibleHeight);
-    reveal.classList.toggle('footer-reveal--animated', !reducedMotion.matches);
-    previousProgress = undefined;
-    updateProgress();
-  }
+  footerRow.addEventListener('animationend', event => {
+    if (event.target === footerRow && event.animationName === 'closing-enter') showImmediately();
+  });
+  reveal.addEventListener('focusin', showImmediately);
+  reducedMotion.addEventListener('change', resetWhenOutside);
+  window.addEventListener('pageshow', event => {
+    if (event.persisted && card.getBoundingClientRect().top < window.innerHeight) showImmediately();
+  });
 
-  window.addEventListener('scroll', scheduleProgress, {passive: true});
-  window.addEventListener('resize', measure);
-  window.addEventListener('pageshow', measure);
-  window.visualViewport?.addEventListener('resize', measure);
-  reducedMotion.addEventListener('change', measure);
-  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(reveal);
-  document.fonts?.ready.then(measure);
-  measure();
+  const observeAfterRestoration = () => requestAnimationFrame(() => {
+    exitObserver.observe(reveal);
+    entryObserver.observe(card);
+  });
+  if (document.readyState === 'complete') observeAfterRestoration();
+  else window.addEventListener('pageshow', observeAfterRestoration, {once: true});
 })();
 </script>
 <div class="hero-pointer" aria-hidden="true">
