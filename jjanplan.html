@@ -681,25 +681,28 @@ main > section.plan > .wrap{max-width:1400px}
 .hero-photo-caption .mobile-goal-description { display: none; }
 
 @media (max-width: 620px) {
+  html { overscroll-behavior-x: none; }
   .hero .hero-deck {
     width: 100%;
     max-width: none;
     overflow-x: clip;
     overflow-y: visible;
+    touch-action: pan-y pinch-zoom;
   }
   .hero .hero-carousel {
     --mobile-art-height: min(59vw, 320px);
     --mobile-art-inset: 28px;
+    --mobile-slide-width: 42%;
     display: flex;
     height: auto;
     touch-action: pan-y pinch-zoom;
-    transform: translateX(calc(var(--mobile-offset, -200%) + var(--mobile-drag, 0px)));
-    transition: transform 350ms cubic-bezier(.22,.72,.25,1);
+    transform: translate3d(calc((50% - var(--mobile-slide-width) / 2) - var(--mobile-index, 2) * var(--mobile-slide-width) + var(--mobile-drag, 0px)), 0, 0);
+    transition: transform 420ms cubic-bezier(.22,.72,.24,1);
   }
   .hero .hero-carousel.is-dragging { transition: none; }
   .hero-carousel .hero-desktop-frame {
     display: block;
-    flex: 0 0 100%;
+    flex: 0 0 var(--mobile-slide-width);
     min-width: 0;
   }
   .hero-carousel .hero-desktop-frame > .hero-photo {
@@ -718,6 +721,14 @@ main > section.plan > .wrap{max-width:1400px}
     transform: none;
     cursor: pointer;
     user-select: none;
+    opacity: .48;
+    transform: scale(.64);
+    transition: transform 420ms cubic-bezier(.22,.72,.24,1), opacity 280ms ease-out;
+  }
+  .hero-carousel .hero-photo[data-mobile-slide="active"] {
+    z-index: 2;
+    opacity: 1;
+    transform: none;
   }
   .hero-carousel .hero-desktop-frame > .hero-photo:focus-visible {
     outline-offset: -4px;
@@ -760,30 +771,7 @@ main > section.plan > .wrap{max-width:1400px}
   .hero-photo-caption .desktop-goal-description { display: none; }
   .hero-photo-caption .mobile-goal-description { display: block; }
 
-  .hero .hero-mobile-controls {
-    display: flex;
-    justify-content: center;
-    gap: 0;
-    width: 100%;
-    margin: 0 auto;
-  }
-  .hero .hero-mobile-controls button {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    min-height: 44px;
-    padding: 0;
-    border: 0;
-    background: transparent;
-  }
-  .hero-mobile-controls button::before {
-    content: "";
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #B8C7B8;
-  }
-  .hero-mobile-controls button[aria-current="true"]::before { background: #183D2D; }
+  .hero .hero-mobile-controls { display: block; }
   .hero.has-plan-controls .hero-plan-reveal { margin-block-start: 8px; }
   .hero-mobile-controls [role="status"] {
     position: absolute;
@@ -795,7 +783,7 @@ main > section.plan > .wrap{max-width:1400px}
 }
 
 @media (max-width: 620px) and (prefers-reduced-motion: reduce) {
-  .hero .hero-carousel { transition: none; }
+  .hero .hero-carousel, .hero-carousel .hero-desktop-frame > .hero-photo { transition: none; }
 }
 
 /* Desktop character gallery */
@@ -1198,11 +1186,6 @@ main > section.plan > .wrap{max-width:1400px}
       </div>
     </div>
     <div class="wrap hero-mobile-controls" id="hero-goal-controls" role="group" aria-label="목표 슬라이드 선택">
-      <button type="button" data-mobile-slide="0" aria-label="내 집 마련"></button>
-      <button type="button" data-mobile-slide="1" aria-label="여행"></button>
-      <button type="button" data-mobile-slide="2" aria-label="목돈 만들기" aria-current="true"></button>
-      <button type="button" data-mobile-slide="3" aria-label="자기계발"></button>
-      <button type="button" data-mobile-slide="4" aria-label="비상금"></button>
       <span role="status" aria-atomic="true"></span>
     </div>
     <div class="hero-plan-reveal">
@@ -1419,6 +1402,7 @@ main > section.plan > .wrap{max-width:1400px}
         });
 
         const carousel = document.querySelector('.hero-carousel');
+        const deck = carousel.closest('.hero-deck');
         const slides = [...carousel.querySelectorAll('.hero-photo')];
         const mobileControls = document.querySelector('.hero-mobile-controls');
         const mobileStatus = mobileControls.querySelector('[role=status]');
@@ -1458,7 +1442,6 @@ main > section.plan > .wrap{max-width:1400px}
           updatePointer();
           if (!switching) panelTitle.focus({preventScroll: true});
           if (mobileLayout.matches) {
-            const deck = carousel.closest('.hero-deck');
             const deckTop = deck.getBoundingClientRect().top;
             const headerBottom = header.getBoundingClientRect().bottom;
             const panelTop = panel.getBoundingClientRect().top;
@@ -1498,7 +1481,6 @@ main > section.plan > .wrap{max-width:1400px}
           });
         }
 
-        const mobileDots = [...mobileControls.querySelectorAll('[data-mobile-slide]')];
         let mobileIndex = 2;
         let gesture = null;
         let skipTap = false;
@@ -1506,18 +1488,14 @@ main > section.plan > .wrap{max-width:1400px}
         function showMobileSlide(index) {
           const focused = carousel.contains(document.activeElement);
           mobileIndex = Math.max(0, Math.min(slides.length - 1, index));
-          carousel.style.setProperty('--mobile-offset', -100 * mobileIndex + '%');
+          carousel.style.setProperty('--mobile-index', mobileIndex);
           slides.forEach((slide, at) => {
-            slide.parentElement.inert = mobileLayout.matches && at !== mobileIndex;
-            if (at === mobileIndex) mobileDots[at].setAttribute('aria-current', 'true');
-            else mobileDots[at].removeAttribute('aria-current');
+            const distance = Math.abs(at - mobileIndex);
+            slide.dataset.mobileSlide = distance === 0 ? 'active' : 'preview';
+            slide.parentElement.inert = mobileLayout.matches && distance > 1;
           });
           mobileStatus.textContent = slides[mobileIndex].querySelector('strong').textContent + ' · ' + (mobileIndex + 1) + ' / ' + slides.length;
           if (focused && mobileLayout.matches) slides[mobileIndex].focus({preventScroll: true});
-        }
-
-        for (const dot of mobileDots) {
-          dot.addEventListener('click', () => showMobileSlide(Number(dot.dataset.mobileSlide)));
         }
 
         carousel.addEventListener('keydown', event => {
@@ -1529,10 +1507,35 @@ main > section.plan > .wrap{max-width:1400px}
           else moveSlide(step);
         });
 
-        carousel.addEventListener('pointerdown', event => {
+        function swipeAxis(dx, dy) {
+          if (Math.max(Math.abs(dx), Math.abs(dy)) < 6) return null;
+          return Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+        }
+
+        // Cancel the browser's scroll only after a single touch commits to a horizontal swipe.
+        let touchStart = null;
+        deck.addEventListener('touchstart', event => {
+          if (!mobileLayout.matches || event.touches.length !== 1) {
+            touchStart = null;
+            return;
+          }
+          const touch = event.touches[0];
+          touchStart = {x: touch.clientX, y: touch.clientY, axis: null};
+        }, {passive: true});
+        deck.addEventListener('touchmove', event => {
+          if (!touchStart || event.touches.length !== 1) return;
+          const touch = event.touches[0];
+          touchStart.axis ??= swipeAxis(touch.clientX - touchStart.x, touch.clientY - touchStart.y);
+          if (touchStart.axis === 'x' && event.cancelable) event.preventDefault();
+        }, {passive: false});
+        const clearTouchStart = () => { touchStart = null; };
+        deck.addEventListener('touchend', clearTouchStart, {passive: true});
+        deck.addEventListener('touchcancel', clearTouchStart, {passive: true});
+
+        deck.addEventListener('pointerdown', event => {
           if (panel.contains(event.target)) return;
           if (!mobileLayout.matches) {
-            if (event.pointerType === 'touch') swipeStart = event.clientX;
+            if (event.pointerType === 'touch' && carousel.contains(event.target)) swipeStart = event.clientX;
             return;
           }
           if (!event.isPrimary || event.button !== 0) return;
@@ -1540,15 +1543,16 @@ main > section.plan > .wrap{max-width:1400px}
           gesture = {id: event.pointerId, x: event.clientX, y: event.clientY, lastX: event.clientX, lastTime: event.timeStamp, speed: 0, delta: 0, axis: null};
         });
 
-        carousel.addEventListener('pointermove', event => {
+        deck.addEventListener('pointermove', event => {
           if (!mobileLayout.matches || gesture?.id !== event.pointerId) return;
           const dx = event.clientX - gesture.x;
           const dy = event.clientY - gesture.y;
-          if (!gesture.axis && Math.max(Math.abs(dx), Math.abs(dy)) >= 9) {
-            gesture.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+          const axis = swipeAxis(dx, dy);
+          if (!gesture.axis && axis) {
+            gesture.axis = axis;
             skipTap = true;
             if (gesture.axis === 'x') {
-              carousel.setPointerCapture(event.pointerId);
+              deck.setPointerCapture(event.pointerId);
               carousel.classList.add('is-dragging');
             }
           }
@@ -1559,7 +1563,9 @@ main > section.plan > .wrap{max-width:1400px}
           gesture.lastX = event.clientX;
           gesture.delta = dx;
           const atEdge = (mobileIndex === 0 && dx > 0) || (mobileIndex === slides.length - 1 && dx < 0);
-          carousel.style.setProperty('--mobile-drag', (atEdge ? 0 : dx) + 'px');
+          const width = slides[mobileIndex].parentElement.offsetWidth;
+          const drag = Math.max(-width, Math.min(width, atEdge ? dx * .18 : dx));
+          carousel.style.setProperty('--mobile-drag', drag + 'px');
         });
 
         function finishMobileDrag(event, cancelled) {
@@ -1567,21 +1573,24 @@ main > section.plan > .wrap{max-width:1400px}
           const {axis, delta, speed, lastTime} = gesture;
           gesture = null;
           if (axis !== 'x') return;
-          const projection = event.timeStamp - lastTime < 100 ? Math.max(-150, Math.min(150, speed * 150)) : 0;
-          const step = !cancelled && Math.abs(delta) >= 24 ? -Math.round((delta + projection) / carousel.clientWidth) : 0;
+          const width = slides[mobileIndex].parentElement.offsetWidth;
+          const projected = event.timeStamp - lastTime < 100 ? Math.min(width * .35, Math.abs(speed) * 90) : 0;
+          const step = !cancelled && Math.abs(delta) >= 18 && Math.abs(delta) + projected >= width * .32
+            ? -Math.sign(delta)
+            : 0;
           carousel.classList.remove('is-dragging');
           carousel.style.removeProperty('--mobile-drag');
           showMobileSlide(mobileIndex + step);
         }
 
-        carousel.addEventListener('pointercancel', event => {
+        deck.addEventListener('pointercancel', event => {
           swipeStart = null;
           if (mobileLayout.matches) finishMobileDrag(event, true);
         });
-        carousel.addEventListener('lostpointercapture', event => {
-          if (event.target === carousel) finishMobileDrag(event, true);
+        deck.addEventListener('lostpointercapture', event => {
+          if (event.target === deck) finishMobileDrag(event, true);
         });
-        carousel.addEventListener('pointerup', event => {
+        deck.addEventListener('pointerup', event => {
           if (mobileLayout.matches) {
             finishMobileDrag(event, false);
             return;
@@ -1600,6 +1609,7 @@ main > section.plan > .wrap{max-width:1400px}
         }, true);
         mobileLayout.addEventListener('change', () => {
           gesture = null;
+          clearTouchStart();
           skipTap = false;
           carousel.classList.remove('is-dragging');
           carousel.style.removeProperty('--mobile-drag');
@@ -1623,7 +1633,14 @@ main > section.plan > .wrap{max-width:1400px}
           if (card) applyGoal(card);
         } catch { /* Selection remains available for this page. */ }
         for (const card of slides) {
-          card.addEventListener("click", () => openPlanCard(card));
+          card.addEventListener("click", () => {
+            const index = slides.indexOf(card);
+            if (mobileLayout.matches && index !== mobileIndex) {
+              showMobileSlide(index);
+              return;
+            }
+            openPlanCard(card);
+          });
         }
         function rememberGoal(card) {
           applyGoal(card);
